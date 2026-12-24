@@ -22,3 +22,4 @@ Free web page that opens old database files in the browser. No upload, no sign-u
 - https://binchang2026.github.io/open-old-files/zh-help.html
 
 Done-for-you conversion with record counts: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
+Maker and contact: https://binchang2026.github.io/open-old-files/author.html
