@@ -1,4 +1,4 @@
-/* Table reader for dBase, FoxPro and Clipper. */
+/* Table reader for dBase, FoxPro, Clipper and Paradox. */
 const FREQ={"tw": "公司有限股份廠號電話地址街路段巷弄樓室縣市區鄉鎮村里鄰姓名客戶編數量單價金額合計備註日期訂產品規格庫存倉採購供應商統一發票王李張劉陳楊黃趙周吳徐孫朱馬胡郭林何高梁鄭羅宋謝唐韓曹許鄧蕭馮曾程蔡彭潘袁於董余蘇葉呂魏蔣田杜丁沈姜范江傅鐘盧汪戴崔任陸廖姚方邱夏譚韋賈鄒石熊孟秦閻薛侯雷白龍郝孔邵史毛常萬顧賴武康賀嚴尹錢施牛洪龔貿易企業社行工實科技五利大協富和山鋼鐵銅鋁塑膠橡紙箱螺絲是不人的在國我這為中個了他們會來以年上要時到對你麼也能就可出生說家後過與學成用自現沒下多都還作得開經好動而法政事月看之子所分嗎主民本新天定全其同但最如前部當進什被美因等那著裡樣關機長小些很去理內道面間從起力及問然將想心只並體種已點加由者外意重員文情三無第題場女網此給代真讓果位或表兩該正次相建活通化使世西資度明她怎知教比做更手認性特提總入結物立展東己把戰務影制信目向設受又解別界軍安愛治報府保見接組它北海回選變平決論議至車視少再處始身件權臺共運站原各記口斯交快打老反持直據式聯南才放感傳院際導劃今歷術元強改基需完頭領門圖亞水求管覺帶書候片指系太黨必級隊約非專幾達集十吧取服二每請包告先參辦球像類廣師造稱收兒遊團色濟示聽城調線則流義證根確友況氣語京近樂士望支爾標難委命條推舉走爭死啊容卻克續英案港織觀首且研校拉失形華言料官轉較質字男香省未歡護查親整四照究識創佈增眾型風哪費育誰消空即跟源準孩息項離節算邊具清連德投構喜演光響神擊須獲境便除步聲寫州律星助希屬引農音職列象害思器態找戲殺賽住族括紀試洲買裝局醫顯深功值巴注考極維責版早往越吃模另警玩預精幹切超呢足終效歲斷評環群營例繼遠驗習夠革獨係隨媽房錄勢錯故致花拿僅速火聞簡控百負優察留雖滿病晚止興米劇蘭黑派置朋藝絕宣熱否落叫積低歐域監傷土週幫古願播畫談頻圍訴尼居免讀母送製哥防依衛策批念修剛食印底夫灣眼率講密雙壓範初待令假配獎層破停半擔承測飛適救執排阿判審佔輕財歌普突班席父笑福旅般似養升園微久仍換犯河險絡述銷復狀紅介擇青討款緊乎檢均銀堅差抗移副甚角漢店罪景館千卡章奇激波素互億朝威六攻博央鬥載島訪藥怕油壞庭核益俄付享射腦充陽賣短釋溫您彈遇刻擁碼秘寶婚典按危敗輸善拍兵細八惡降減材遺某補築血媒夜階倒靠疑背瞭哈略納弟穿座臨療答姐退牌婦屆析追缺勝亡航暴酒衝永督索味恐盟毒束誤訓帝私貨授融布懷勞詞登志皇異吸課禮訊頁困逐季牙妹槍露健封貴夢亂左亮操輯售穩練沙端儘曲畢幣擴徵遭序攝奧臉概湖軟烈趣聖伊雜迫呼守礎塊藏禁午亦七迎急竟套怪努尚寧靈右鮮輪宗幕肯綜招爆附含驚搞騙違雲慮倫澳競草幸尋謂衣避固舞架慶抓船九智炸餘良揮侵頓狗漫既獻探舊若跑簽損繫野迷刑裁脫透坐啟忘棄掉翻慢睡童染延敢培冷句漸促春坦爸歸唯譯啦盡予散複飯召申洋醒痛麗唱敵針汽謀紹稅靜閱滅趕順肉吉堂魚苦憲岸弱餐聚筆混廳休蛋捕贏楚估浪彩奪妻障災尊篇詩頂末榮蒙誌獄涉魯阻巨貼熟屋援嘛績途豐逃紐諾兄植替廢宮奶伴挑殘雨刺搜床佛魔懂鍵澤徒盤縮毫隱尤洗抵駐閉襲忙暗沉貝徑默蓋託兼覆側輛丹距抱哦喝伯拜薩勵板郵偷寬緩跳木籍租毀觸描震夥洛樹腳烏鼓悲潮遍轄署旁盛粉逼鏈塞符幅陣遲純掌罰拒潛誠檔撤陷津摩雞秀旗沿", "cn": "公司有限股份厂号电话地址街路段巷弄楼室县市区乡镇村里邻姓名客户编数量单价金额合计备注日期订产品规格库存仓采购供应商统一发票王李张刘陈杨黄赵周吴徐孙朱马胡郭林何高梁郑罗宋谢唐韩曹许邓萧冯曾程蔡彭潘袁于董余苏叶吕魏蒋田杜丁沈姜范江傅钟卢汪戴崔任陆廖姚方邱夏谭韦贾邹石熊孟秦阎薛侯雷白龙郝孔邵史毛常万顾赖武康贺严尹钱施牛洪龚贸易企业社行工实科技五利大协富和山钢铁铜铝塑胶橡纸箱螺丝是不人的在国我这为中个了他们会来以年上要时到对你么也能就可出生家说后过与学成用自现没下多都还作得开经好动而法政事月看之子所分吗主民本新天定全其同但最如前部当进什被美因等那样关机长小些很去理内道面间着从只并起力及问然将想心体种已点加由者外意重员文情三无第题场女网此制给代真让果位表或两该正次相建活通化使世西资度系明她怎知教比做更手认性特提总入结物立展东己把战务影信目向设受又解别界军回安爱治报府保见接组它北海选变平决论台议至车视少再处始身件权共运站原各记口斯交快打老反持直据式联南才放感传院历际划导今术元强改基需完头领门图亚水求管觉带书候片指太游党必级队约非专几达集十吧取布服二每请包告先参办球像类广师造称收儿团色济示听城调线则流义证根确友况气语京近乐士望支尔标难委命条推举走争死克啊容却续准英案港织观首干且研校拉失形华言料官转较质字男香省未欢护查亲整四照究识创增众型风哪费育谁消空即跟具源孩息项离节获算边清连德投构喜演光响神击须境便除步声写州律星助希属引农音职列象害思器复态找戏杀赛局住族括纪试洲买装医显深功值巴考极维责版早往越吃模另警玩预精切超呢足终效岁断评环群营例继远验习够革独致随妈房录势错故花拿仅速火闻简控百负优察留虽满病晚止兴米剧兰黑派置朋艺绝宣热否落叫积低欧域监伤土帮古愿播画谈频围诉尼居免读母送哥防依念卫尽策批志修刚食印底夫湾眼率讲密双压初待令假配奖层破停半担承测飞适救执排阿判审占轻财歌普突升班席父笑福旅般似养园微久仍换犯河险络述销状红介择青讨款紧乎检均银坚差抗移副甚角汉店罪景馆千卡章奇激波素斗互亿朝威六攻恶著博央载岛访药怕油坏庭核益俄付享射脑背充阳卖短释温您弹遇刻拥码秘宝婚典按危败输善拍兵征细八降减材遗某补筑血媒夜阶倒靠疑哈略纳弟冲穿临疗答姐退牌妇届析追缺胜亡航暴酒永督索味座恐盟毒束误签训帝私货授融怀劳词登皇异吸课礼讯页困逐季幸牙妹枪露健封贵梦乱左亮操辑售稳练沙端曲毕币扩遭序摄奥脸概借湖软烈趣圣伊杂迫呼守础块藏禁午亦七板迎急竟套怪努尚宁灵右鲜轮宗幕肯综招爆附含惊搞骗违云虑伦澳竞草寻坐谓衣避固舞架庆抓船九智炸良挥侵顿狗漫既献探旧若跑损野迷刑裁脱透启忘弃掉托翻慢睡童染延敢培毁冷句渐汇促春坦爸归唯译巨啦予散饭召申洋醒痛丽唱敌针伙汽谋绍税静阅灭赶顺肉吉赞堂鱼苦宪搜岸弱餐佛聚笔混厅休蛋捕赢楚估浪彩夺妻障灾尊篇诗顶末荣蒙狱涉鲁阻贴熟屋援嘛绩途丰逃纽诺兄植替废宫奶伴抵迹挑残雨刺床魔懂键泽徒盘松缩毫隐尤洗烟驻闭袭忙暗沉贝径默盖兼侧辆丹距抱哦喝伯拜萨励折邮偷链宽缓跳木籍租触描震洛树脚乌鼓悲潮遍辖署旁盛粉逼塞符幅阵迟纯掌罚拒潜诚档撤娘陷津摩鸡秀旗沿昨", "ja": "株式会社有限県市区町村丁目番地電話号氏名顧客商品単価数量金額合計備考日付注文在庫田中山本佐藤鈴木高橋渡辺伊加吉人大出一見分事言行時間生思気年上自子方前今入手国者女作来最無全動月場的用発後定当学性感理何部下画使回実体新物知力通同対度家持多良代業開意内所関戦私長要外変以化取結明法現世食好能味心不楽成面書機初少期小先様立車解報員違近連問仕俺安公記教売特界必悪主強表可題終聞神続選決東他男信情死料真二確正相道受語愛達集向始円彼身別野着活位水点元過次三買引美送重保原切調万店利経第起制待設果海色直民放参組得予約屋白勝指運京認配状系置口誰件応産流読音校欲想進素残政込議空常優由像伝落際質映早撃平消係止足務然頭格天説演士声川反僕線乗登島個供殺存親葉治転帰交風半友支絶夫台広飲王願共夜北完覚判都基録張害失増型顔難念態告和呼容育等形術示収命構笑検返断朝探写緒投装追権観影役再種試君軍曲任住工歳企側週婚嫌望院査技護速論器字太奴視超義土験職営毎普周母団歌光十資効版値病急例段移西更族歩古石未規離済科象撮魔非提警載細率居頃満接異求証福丈攻争働改園低駅黒飛統負師休父室介馬球製隊割復官識守英去造米派展医程除類花換火故処訳察頼減破了編与催精突曜研専為井総助座皆販服域打走差簡退防似建施局府漫修許忘費降岡党寝案比興星末準援阪管深況敵苦怖夢究倒赤協両薬響首習武導若青戻恋枚各路被門評千弾抜逃我痛壊材独極歴図激帯罪館宮具松答適肉含般兵史犯描夏遅遠勢策条熱南囲巻遊階担賞姿軽絵捕絡頂幸境申給振射温右便越環爆寄娘挙補払談療沢脱根敗圧級横詳疑春労危左街戸兄及替余仲領昔銀冷韓恐谷険郎聴困頑崎芸昨焼旅印酒健模血整茶密希裏途因逆倍児監障司紙謝紹属弁端従船久遺", "ko": "주식회사전화번호소서울시구동이름고객상품단가수량금액합계비날짜문재김박최정강조윤장임한오신권황안송류홍다지아는기리로에어하자도스대인나그니해의요라을일제보부으게들은마만면여거원트드를성있무데국우과위세야미모내진공생러유치중간선경했터까분적연관바개실저었것려와학명할교용방당영입발음말되작래운건물행프타습남차레때크통르산더없체네히같월포버년파반후각심예디역카알결두너된업노양며속본랑피감직배출매등군람함처달난력법표좋던민불설런천토살현않워키른루집형청든코종걸점테약질추언겠애님린많외또잘올초격태근복였온친목티편판메못준열받따변브았료절참새머록께능항평돌별늘급증란특렇누술맞즈독느필줄손확페싶먹환투순론길져막씨플석왜럼베광향존색담병활망승립죽얼령갈커찾녀백죠냐봐악글혼뭐축좀총완왔블북곳볼쪽림될창족육잡책접릴엔범침긴겨벌클케및취퍼검험빠쓰션졌패응충움왕앞렸희눈채엄끝락밀억폭견규련협극쳐랜힘츠냥착슨끼됐귀탄뒤찰몰째답셨놓럽잠슬삼셔허뉴첫놀택넘써닌쿠철돼탈쟁획십났먼떠캐죄둘큰줘밤팀돈농골싸곡링굴몇널갔봤떤혀뿐빨혹켜엘릭틀득례측센갑휴몸떨램밖갖떻익웃찬념암효얘욕듯높깨팔꾸쉬잖팅꺼징숙뜻논벽탁폰맨염풍렌웨풀붙넷맛압텐홈찍콘싫벤즐궁폐봉괴숨슈척녕짓잔솔뭔콜쇼헤퇴빈찮싱밝멋듣꼭컨겁괜턴꿈헌좌흥율쳤층얻믿곤델넣랐겼앨빌웠혈큼컴칭뮤컬칠읽텔덕앙뛰빛맡템률냈벨맥옷롭멀킨픽꽃딸끌됩흔즘낸롯몬젠킬칼킹홀옥짝딩똑닥짐훈튼팬낮혁균즉닐핵삶쁜털쓸엇흐럴쁘놈푸늦딱녹앤탐뷰빼캠씀칙렉쉽샤섹룹켓략랍씩핑픈랙퓨폴곧땅끔웹혜앉낙므튜뜨틴잊휘낼줬랬촌벗졸촬춘촉럭걱셀힌낌끄깐탕밥꼬릿윈랄쩌쯤섭옆뭘납흘뇌닉잃즌롤닝맹섬녁핀깊둥슴렀멤켰"};
 const DOS={"cp437": "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ", "cp737": "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψ░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀ωάέήϊίόύϋώΆΈΉΊΌΎΏ±≥≤ΪΫ÷≈°∙·√ⁿ²■ ", "cp775": "ĆüéāäģåćłēŖŗīŹÄÅÉæÆōöĢ¢ŚśÖÜø£Ø×¤ĀĪóŻżź”¦©®¬½¼Ł«»░▒▓│┤ĄČĘĖ╣║╗╝ĮŠ┐└┴┬├─┼ŲŪ╚╔╩╦╠═╬Žąčęėįšųūž┘┌█▄▌▐▀ÓßŌŃõÕµńĶķĻļņĒŅ’­±“¾¶§÷„°∙·¹³²■ ", "cp850": "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´­±‗¾¶§÷¸°¨·¹³²■ ", "cp852": "ÇüéâäůćçłëŐőîŹÄĆÉĹĺôöĽľŚśÖÜŤťŁ×čáíóúĄąŽžĘę¬źČş«»░▒▓│┤ÁÂĚŞ╣║╗╝Żż┐└┴┬├─┼Ăă╚╔╩╦╠═╬¤đĐĎËďŇÍÎě┘┌█▄ŢŮ▀ÓßÔŃńňŠšŔÚŕŰýÝţ´­˝˛ˇ˘§÷¸°¨˙űŘř■ ", "cp857": "ÇüéâäàåçêëèïîıÄÅÉæÆôöòûùİÖÜø£ØŞşáíóúñÑĞğ¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ºªÊËÈ�ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµ�×ÚÛÙìÿ¯´­±�¾¶§÷¸°¨·¹³²■ ", "cp860": "ÇüéâãàÁçêÊèÍÔìÃÂÉÀÈôõòÚùÌÕÜ¢£Ù₧ÓáíóúñÑªº¿Ò¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ", "cp861": "ÇüéâäàåçêëèÐðÞÄÅÉæÆôöþûÝýÖÜø£Ø₧ƒáíóúÁÍÓÚ¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ", "cp863": "ÇüéâÂà¶çêëèïî‗À§ÉÈÊôËÏûù¤ÔÜ¢£ÙÛƒ¦´óú¨¸³¯Î⌐¬½¼¾«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ", "cp865": "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø₧ƒáíóúñÑªº¿⌐¬½¼¡«¤░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ "};
 /* Reads dBase, FoxPro and Clipper tables in the browser. Nothing is sent anywhere. */
@@ -7,7 +7,7 @@ const LD={1:'cp437',2:'cp850',3:'windows-1252',4:'macintosh',8:'cp865',9:'cp437'
 const VER={2:'FoxBASE',3:'dBase III+',4:'dBase 7',5:'dBase V',0x30:'Visual FoxPro',0x31:'Visual FoxPro',0x32:'Visual FoxPro',0x43:'dBase IV',0x63:'dBase IV',0x83:'dBase III+',0x8b:'dBase IV',0x8c:'dBase 7',0xcb:'dBase IV',0xf5:'FoxPro 2',0xfb:'FoxBASE'};
 const ENC=['utf-8','big5','gbk','shift_jis','euc-jp','euc-kr','windows-1251','cp866','koi8-r','windows-1250','cp852','windows-1252','cp850','cp437','cp860','cp865','windows-1253','cp737','windows-1254','cp857','windows-1255','windows-1256','windows-874','windows-1257','big5-hkscs'];
 const MB={'big5':1,'big5-hkscs':1,'gbk':1,'shift_jis':1,'euc-jp':1,'euc-kr':1,'utf-8':1};
-const cache={};
+const cache={};const enc8=new TextEncoder();
 function td(e){return cache[e]||(cache[e]=new TextDecoder(e==='cp866'?'ibm866':e==='big5-hkscs'?'big5':e))}
 /* one string, st collects damage: st.bad unreadable, st.cut half characters, st.own custom-made characters */
 function dec(b,a,z,enc,st){
@@ -116,20 +116,73 @@ function dbf(buf,memoBuf,name){
   T.nonText=()=>{};
   T.names=()=>C.map(f=>dec(f.nb,0,f.nb.length,T.enc)||'field');
   T.row=(i,st)=>{const o=hl+i*rl;const r=C.map(f=>cell(f,o,st));r.del=b[o]===0x2a;return r};
-  const rows=T.sample();T.guess=guess(rows);T.samples=rows;T.ascii=!rows.length;
-  let best=T.guess[0].enc;const L=T.ld;
-  if(L&&!T.ascii){const g=T.guess.find(x=>x.enc===L);if(g&&g.r>T.guess[0].r-.18&&g.bad<=T.guess[0].bad+1)best=L;else if(!g&&T.guess[0].r<.5)best=L}
-  T.enc=T.best=best;
-  T.count=real;T.setEnc=e=>{T.enc=e};
-  /* full check, runs in slices so the page stays alive */
-  T.check=async(tick)=>{const st={bad:0,cut:0,own:0,over:0,num:0,date:0,memo:0,nomemo:0},c={live:0,del:0,ex:[]};const keys=['bad','cut','own','over','num','date','memo','nomemo'];const N=T.names();let t=Date.now();const enc=T.enc;
-    for(let i=0;i<real;i++){const o=hl+i*rl;if(b[o]===0x2a)c.del++;else c.live++;
-      for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=cell(C[j],o,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
-      if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
-    return Object.assign(c,st)};
+  settle(T);T.count=real;checker(T,C,i=>b[hl+i*rl]===0x2a,(f,i,st)=>cell(f,hl+i*rl,st));
   return T}
+/* Paradox .DB tables, memo text in the .MB file beside them */
+const PV={3:'Paradox 3',4:'Paradox 3.5',5:'Paradox 4',6:'Paradox 4',7:'Paradox 4',8:'Paradox 4',9:'Paradox 4',10:'Paradox 5',11:'Paradox 5',12:'Paradox 7'};
+const PT={1:'C',2:'D',3:'I',4:'I',5:'N',6:'N',9:'L',12:'M',13:'G',14:'M',15:'G',16:'G',20:'C',21:'@',22:'+',23:'N',24:'G'};
+const PCP={437:'cp437',850:'cp850',852:'cp852',857:'cp857',860:'cp860',861:'cp861',863:'cp863',865:'cp865',866:'cp866',737:'cp737',932:'shift_jis',936:'gbk',949:'euc-kr',950:'big5',874:'windows-874',1250:'windows-1250',1251:'windows-1251',1252:'windows-1252',1253:'windows-1253',1254:'windows-1254',1255:'windows-1255',1256:'windows-1256',1257:'windows-1257'};
+function isPx(b){if(b.length<0x58||![0,2].includes(b[4])||!(b[5]>=1&&b[5]<=32)||!(b[0x39]>=3&&b[0x39]<=12))return false;const v=new DataView(b.buffer,b.byteOffset),h=v.getUint16(2,true),n=v.getUint16(0x21,true);return h>=0x60&&h<=b.length&&n>0&&n<=255&&v.getUint16(0,true)>0}
+function px(buf,memoBuf,name){
+  const b=new Uint8Array(buf),v=new DataView(buf);if(!isPx(b))throw Error('notdbf');
+  const rl=v.getUint16(0,true),hl=v.getUint16(2,true),bl=b[5]*1024,head=v.getUint32(6,true),ver=b[0x39],n=v.getUint16(0x21,true),four=ver>=5;
+  const e1=v.getUint32(0x25,true),lock=four?v.getUint32(0x5c,true)!==0:e1!==0;if(lock)throw Error('pxpw');
+  let p=four?0x78:0x58;const F=[];for(let i=0;i<n;i++){const t=b[p],z=b[p+1];p+=2;if(!PT[t])throw Error('pxtype');F.push({t,type:PT[t],len:t===23?17:z,dec:t===23?z:0})}
+  let off=0;F.forEach(f=>{f.off=off;off+=f.len});if(off!==rl)throw Error('notdbf');
+  p+=4+4*n;let q0=p+(ver>=12?261:79);
+  /* names: right place first, then the neighbours some versions use */
+  const names=at=>{const o=[];for(let i=0;i<n;i++){let e=at;while(e<hl&&b[e])e++;if(e===at||e-at>25&&ver<13&&e-at>40)return null;o.push(b.slice(at,e));at=e+1}return o};
+  let N=null;for(const c of[q0,p+79,p+261,p+271])if(!N)N=names(c);if(!N)N=F.map((f,i)=>enc8.encode('field'+(i+1)));F.forEach((f,i)=>f.nb=N[i]);
+  let at=q0;N.forEach(x=>at+=x.length+1);at+=2*n;let sort='';while(at<hl&&b[at]&&sort.length<20)sort+=String.fromCharCode(b[at++]);
+  /* follow the chain of blocks */
+  const R=[],nb=Math.floor((b.length-hl+bl-1)/bl),seen=new Set();let k=v.getUint16(0x0e,true),broken=false;
+  const take=k=>{const o=hl+(k-1)*bl;if(o+6>b.length)return 0;const a=v.getInt16(o+4,true);if(a>=0)for(let r=0;r<=a/rl;r++){const x=o+6+r*rl;if(x+rl<=b.length&&6+(r+1)*rl<=bl)R.push(x);else broken=true}return v.getUint16(o,true)};
+  while(k&&k<=nb&&!seen.has(k)){seen.add(k);k=take(k)}
+  if(R.length<head){const free=new Set();let f=four?v.getUint16(0x4d,true):0;while(f&&f<=nb&&!free.has(f)){free.add(f);f=v.getUint16(hl+(f-1)*bl,true)}
+    for(let i=1;i<=nb&&R.length<head;i++)if(!seen.has(i)&&!free.has(i))take(i)}
+  const m=memoBuf?new Uint8Array(memoBuf):null,mv=memoBuf?new DataView(memoBuf):null,BL=[12,13,14,15,16];
+  const cp=four?v.getUint16(0x6a,true):0,win=/ANSI|WIN|^DB.*[UW]S0$|^[A-Z]{2,4}ANSI/i.test(sort);
+  let need=false;outer:for(const x of R)for(const f of F)if(BL.includes(f.t)){const e=x+f.off+f.len-10;if(v.getUint32(e+4,true)>f.len-10){need=true;break outer}}
+  const T={kind:'px',name:name||'table',ver,version:PV[ver]||'Paradox',head,real:R.length,need,memo:!!m,layout:!broken,sort,enc:null,ld:win?'windows-1252':PCP[cp]||(ver<10?"cp437":null),cols:F.map(f=>({type:f.type,len:BL.includes(f.t)?60:f.t===2?10:f.t===20?8:f.t===21?19:f.len,dec:f.dec})),bytes:b.length};
+  /* where a memo lives: [array, start, length] */
+  function blob(f,x,st){const e=x+f.off+f.len-10,lead=f.len-10,len=v.getUint32(e+4,true),mo=v.getUint32(e,true);if(!len)return null;
+    if(len<=lead)return[b,x+f.off,len];if(!m){if(st)st.nomemo++;return lead?[b,x+f.off,lead,1]:null}
+    const ix=mo&255,o=mo-ix;if(o+16>m.length){if(st)st.memo++;return null}let a;
+    if(ix===255&&m[o]===2)a=o+9;else if(m[o]===3){const e2=o+12+5*ix;if(e2+5>m.length||!m[e2]){if(st)st.memo++;return null}a=o+m[e2]*16}else{if(st)st.memo++;return null}
+    if(f.t===16)a+=8;if(a+len-(f.t===16?8:0)>m.length){if(st)st.memo++;return null}return[m,a,len]}
+  const be=(a,l)=>{let z=true;const h=new Uint8Array(l);for(let i=0;i<l;i++){h[i]=b[a+i];if(h[i])z=false}if(z)return null;return h};
+  const dbl=h=>{if(h[0]&128)h[0]^=128;else for(let i=0;i<8;i++)h[i]^=255;return new DataView(h.buffer).getFloat64(0)};
+  const day=(j,st)=>{if(j<1||j>3652059){if(st)st.date++;return''}const[y,mo,d]=jd(j+1721425);return`${String(y).padStart(4,'0')}-${p2(mo)}-${p2(d)}`};
+  function cell(f,x,st){const a=x+f.off;let h;
+    switch(f.t){
+    case 1:{let z=a;while(z<a+f.len&&b[z])z++;return dec(b,a,z,T.enc,st)}
+    case 2:h=be(a,4);if(!h)return'';return day(((h[0]^128)<<24|h[1]<<16|h[2]<<8|h[3])|0,st);
+    case 3:h=be(a,2);return h?String(((h[0]^128)<<24|h[1]<<16)>>16):'';
+    case 4:case 22:h=be(a,4);return h?String(((h[0]^128)<<24|h[1]<<16|h[2]<<8|h[3])|0):'';
+    case 5:case 6:{h=be(a,8);if(!h)return'';const d=dbl(h);if(!isFinite(d)){if(st)st.num++;return''}let s=String(+d.toPrecision(15));const e=s.match(/^(-?)(\d)\.?(\d*)e([-+])(\d+)$/);if(e&&+e[5]<40)s=e[1]+(e[4]==='-'?'0.'+'0'.repeat(e[5]-1)+e[2]+e[3]:e[2]+e[3].padEnd(+e[5],'0').slice(0,+e[5])+(e[3].length>+e[5]?'.'+e[3].slice(+e[5]):''));return s==='-0'?'0':s}
+    case 9:return b[a]?(b[a]&127?'TRUE':'FALSE'):'';
+    case 20:{h=be(a,4);if(!h)return'';const s=Math.round((((h[0]^128)<<24|h[1]<<16|h[2]<<8|h[3])>>>0)/1000);return`${p2(Math.floor(s/3600))}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`}
+    case 21:{h=be(a,8);if(!h)return'';const t=Math.round(dbl(h)/1000),d=Math.floor(t/86400),s=t-d*86400,y=day(d,st);return y&&`${y} ${p2(Math.floor(s/3600))}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`}
+    case 23:{h=be(a,17);if(!h)return'';const g=!(h[0]&128);let s='';for(let i=1;i<17;i++){const y=g?h[i]^255:h[i];if((y>>4)>9||(y&15)>9){if(st)st.num++;return''}s+=(y>>4)+''+(y&15)}const c=f.dec;s=s.slice(0,32-c).replace(/^0+(?=\d)/,'')+(c?'.'+s.slice(32-c):'');return(g&&/[1-9]/.test(s)?'-':'')+s}
+    case 24:{h=be(a,f.len);return h?[...h].map(x=>x.toString(16).padStart(2,'0')).join(''):''}
+    case 12:case 14:{const r=blob(f,x,st);if(!r)return'';if(f.t===14&&!r[3]){let z=r[1]+r[2],o=r[1];const w=r[0];return dec(w,o,z,T.enc,st)}return dec(r[0],r[1],r[1]+r[2],T.enc,st)+(r[3]?'…':'')}
+    default:{const l=v.getUint32(a+f.len-6,true);return l?`<binary ${l} bytes>`:''}}}
+  T.sample=(max=300)=>{const o=[],sn=new Set(),stepr=Math.max(1,Math.floor(R.length/3000));const push=x=>{let z=x.length;while(z&&(x[z-1]===32||x[z-1]===0))z--;let hi=0;for(let k=0;k<z;k++)if(x[k]>127)hi++;if(!hi)return;const y=x.slice(0,z),key=y.join();if(sn.has(key))return;sn.add(key);o.push(y)};
+    for(let i=0;i<R.length&&o.length<max;i+=stepr)for(const f of F)if(f.t===1){let a=R[i]+f.off,z=a;while(z<a+f.len&&b[z])z++;push(b.subarray(a,z))}
+    if(o.length<20)for(let i=0;i<R.length&&o.length<max;i+=stepr)for(const f of F)if(f.t===12){const r=blob(f,R[i]);if(r)push(r[0].subarray(r[1],r[1]+Math.min(r[2],120)))}
+    if(!o.length)N.forEach(x=>push(x));return o};
+  T.nonText=()=>{};T.names=()=>F.map(f=>dec(f.nb,0,f.nb.length,T.enc)||'field');
+  T.row=(i,st)=>{const r=F.map(f=>cell(f,R[i],st));r.del=false;return r};
+  settle(T);T.count=R.length;checker(T,F,i=>false,(f,i,st)=>cell(f,R[i],st));return T}
+/* choose the character set, shared by both readers */
+function settle(T){const rows=T.sample();T.guess=guess(rows);T.samples=rows;T.ascii=!rows.length;let best=T.guess[0].enc;const L=T.ld;
+  if(L&&!T.ascii){const g=T.guess.find(x=>x.enc===L);if(g&&g.r>T.guess[0].r-.18&&g.bad<=T.guess[0].bad+1)best=L;else if(!g&&T.guess[0].r<.5)best=L}
+  T.enc=T.best=best;T.setEnc=e=>{T.enc=e}}
+function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc;let t=Date.now();
+  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
+    if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/T.real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
+  return Object.assign(c,st)}}
 /* writers */
-const enc8=new TextEncoder();
 const q=s=>/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 async function csv(T,keep,tick){const parts=['\ufeff'+T.names().map(q).join(',')+(keep?',_deleted':'')+'\r\n'];let buf='',t=Date.now(),n=0;
   for(let i=0;i<T.count;i++){const r=T.row(i);if(r.del&&!keep)continue;buf+=r.map(q).join(',')+(keep?','+(r.del?'TRUE':''):'')+'\r\n';n++;if(buf.length>1e6){parts.push(buf);buf=''}if((i&511)===0&&Date.now()-t>40){tick&&tick(i/T.count);await new Promise(r=>setTimeout(r));t=Date.now()}}
@@ -165,5 +218,5 @@ function access(R,name){const t=R.getTable(name),C=t.getColumns();let D=null;con
   const val=x=>x===null||x===undefined?'':x instanceof Date?(x.toISOString().slice(11,19)==='00:00:00'?x.toISOString().slice(0,10):x.toISOString().slice(0,19).replace('T',' ')):typeof x==='boolean'?(x?'TRUE':'FALSE'):typeof x==='object'?(x.length!==undefined&&typeof x!=='string'?(Array.isArray(x)&&x.length&&x[0]&&x[0].name?x.map(a=>a.name).join('; '):Array.isArray(x)?JSON.stringify(x):`<binary ${x.length} bytes>`):JSON.stringify(x)):String(x);
   const load=()=>D||(D=t.getData());
   const T={kind:'access',name,version:'Access',head:t.rowCount,cols:C.map(c=>({type:ty[c.type]||'C',len:Math.min(c.size||20,60),dec:0,raw:c.type})),ascii:true,enc:'utf-8',get count(){return load().length},get real(){return load().length},rowCount:t.rowCount,names:()=>C.map(c=>c.name),row:i=>{const r=load()[i];const a=C.map(c=>val(r[c.name]));a.del=false;return a},setEnc(){},check:async()=>({live:load().length,del:0,bad:0,cut:0,own:0,over:0,num:0,date:0,memo:0,nomemo:0,ex:[]})};return T}
-return{dbf,csv,xlsx,zip,access,dec,guess,score,ENC,VER,LD,enc8,q}})();
+return{dbf,px,isPx,csv,xlsx,zip,access,dec,guess,score,ENC,VER,LD,enc8,q}})();
 
