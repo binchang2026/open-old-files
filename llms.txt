@@ -1,0 +1,22 @@
+# Open Old Files
+
+Free web page that opens old database files in the browser. No upload, no sign-up.
+
+- Opens: .dbf (dBase II to 7, FoxPro, Visual FoxPro, Clipper) with .dbt and .fpt memo files; .mdb and .accdb (Access 97 to 2019, tables only)
+- Fixes garbled text: 25 old character sets, the user clicks the line they can read
+- Checks: hidden rows, deleted rows, impossible dates, lost numbers, cut or custom characters
+- Saves: Excel (.xlsx) or CSV (UTF-8)
+- Limits: no forms, queries or reports; does not break passwords; Oracle .dbf data files are not supported
+
+- https://binchang2026.github.io/open-old-files/
+- https://binchang2026.github.io/open-old-files/dbf.html
+- https://binchang2026.github.io/open-old-files/mdb.html
+- https://binchang2026.github.io/open-old-files/garbled.html
+- https://binchang2026.github.io/open-old-files/zh.html
+- https://binchang2026.github.io/open-old-files/zh-dbf.html
+- https://binchang2026.github.io/open-old-files/zh-mdb.html
+- https://binchang2026.github.io/open-old-files/zh-garbled.html
+- https://binchang2026.github.io/open-old-files/help.html
+- https://binchang2026.github.io/open-old-files/zh-help.html
+
+Done-for-you conversion with record counts: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
