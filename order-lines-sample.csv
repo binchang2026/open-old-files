@@ -1,0 +1,74 @@
+OrderID,CompanyName,OrderDate,ProductName,Quantity,UnitPrice,Discount,Freight
+11008,Ernst Handel,1996-05-08,Rössle Sauerkraut,70,45.60,0.05,79.46
+11008,Ernst Handel,1996-05-08,Sasquatch Ale,90,14.00,0.05,79.46
+11008,Ernst Handel,1996-05-08,Fløtemysost,21,21.50,0,79.46
+11019,Rancho grande,1996-05-13,Spegesild,3,12.00,0,3.17
+11019,Rancho grande,1996-05-13,Maxilaku,2,20.00,0,3.17
+11039,LINO-Delicateses,1996-05-21,Rössle Sauerkraut,20,45.60,0,65.00
+11039,LINO-Delicateses,1996-05-21,Steeleye Stout,24,18.00,0,65.00
+11039,LINO-Delicateses,1996-05-21,Maxilaku,60,20.00,0,65.00
+11039,LINO-Delicateses,1996-05-21,Ravioli Angelo,28,19.50,0,65.00
+11040,Great Lakes Food Market,1996-05-22,Sir Rodney's Scones,20,10.00,0,18.84
+11045,Bottom-Dollar Markets,1996-05-23,Geitost,15,2.50,0,70.58
+11045,Bottom-Dollar Markets,1996-05-23,Manjimup Dried Apples,24,53.00,0,70.58
+11051,La maison d'Asie,1996-05-27,Guaraná Fantástica,10,4.50,0.2,2.79
+11054,Cactus Comidas para llevar,1996-05-28,Geitost,10,2.50,0,0.33
+11054,Cactus Comidas para llevar,1996-05-28,Laughing Lumberjack Lager,20,14.00,0,0.33
+11058,Blauer See Delikatessen,1996-05-29,Sir Rodney's Scones,3,10.00,0,31.14
+11058,Blauer See Delikatessen,1996-05-29,Camembert Pierrot,21,34.00,0,31.14
+11058,Blauer See Delikatessen,1996-05-29,Sirop d'érable,4,28.50,0,31.14
+11059,Ricardo Adocicados,1996-05-29,Konbu,30,6.00,0,85.80
+11059,Ricardo Adocicados,1996-05-29,Alice Mutton,12,39.00,0,85.80
+11059,Ricardo Adocicados,1996-05-29,Camembert Pierrot,35,34.00,0,85.80
+11061,Great Lakes Food Market,1996-05-30,Camembert Pierrot,15,34.00,0,14.01
+11062,Reggiani Caseifici,1996-05-30,Perth Pasties,10,32.80,0.2,29.93
+11062,Reggiani Caseifici,1996-05-30,Outback Lager,12,15.00,0.2,29.93
+11065,LILA-Supermercado,1996-05-31,Nord-Ost Matjeshering,4,25.89,0.25,12.91
+11065,LILA-Supermercado,1996-05-31,Tourtière,20,7.45,0.25,12.91
+11068,Queen Cozinha,1996-06-03,Rössle Sauerkraut,8,45.60,0.15,81.75
+11068,Queen Cozinha,1996-06-03,Ipoh Coffee,36,46.00,0.15,81.75
+11068,Queen Cozinha,1996-06-03,Original Frankfurter grüne Soße,28,13.00,0.15,81.75
+11070,Lehmanns Marktstand,1996-06-04,Chai,40,18.00,0.15,136.00
+11070,Lehmanns Marktstand,1996-06-04,Chang,20,19.00,0.15,136.00
+11070,Lehmanns Marktstand,1996-06-04,Pavlova,30,17.45,0.15,136.00
+11070,Lehmanns Marktstand,1996-06-04,Gorgonzola Telino,20,12.50,0,136.00
+11071,LILA-Supermercado,1996-06-04,Uncle Bob's Organic Dried Pears,15,30.00,0.05,0.93
+11071,LILA-Supermercado,1996-06-04,Konbu,10,6.00,0.05,0.93
+11072,Ernst Handel,1996-06-04,Chang,8,19.00,0,258.64
+11072,Ernst Handel,1996-06-04,Jack's New England Clam Chowder,40,9.65,0,258.64
+11072,Ernst Handel,1996-06-04,Valkoinen suklaa,22,16.25,0,258.64
+11072,Ernst Handel,1996-06-04,Wimmers gute Semmelknödel,130,33.25,0,258.64
+11073,Pericles Comidas clásicas,1996-06-04,Queso Cabrales,10,21.00,0,24.95
+11073,Pericles Comidas clásicas,1996-06-04,Guaraná Fantástica,20,4.50,0,24.95
+11074,Simons bistro,1996-06-05,Pavlova,14,17.45,0.05,18.44
+11075,Richter Supermarkt,1996-06-05,Chang,10,19.00,0.15,6.19
+11075,Richter Supermarkt,1996-06-05,Spegesild,30,12.00,0.15,6.19
+11075,Richter Supermarkt,1996-06-05,Lakkalikööri,2,18.00,0.15,6.19
+11076,Bon app',1996-06-05,Grandma's Boysenberry Spread,20,25.00,0.25,38.28
+11076,Bon app',1996-06-05,Tofu,20,23.25,0.25,38.28
+11076,Bon app',1996-06-05,Teatime Chocolate Biscuits,10,9.20,0.25,38.28
+11077,Rattlesnake Canyon Grocery,1996-06-05,Chang,24,19.00,0.2,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Aniseed Syrup,4,10.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Chef Anton's Cajun Seasoning,1,22.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Grandma's Boysenberry Spread,1,25.00,0.02,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Uncle Bob's Organic Dried Pears,1,30.00,0.05,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Northwoods Cranberry Sauce,2,40.00,0.1,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Ikura,1,31.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Queso Manchego La Pastora,2,38.00,0.05,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Konbu,4,6.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Tofu,1,23.25,0.03,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Pavlova,2,17.45,0.03,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Sir Rodney's Marmalade,1,81.00,0.04,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Tunnbröd,2,9.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Mascarpone Fabioli,1,32.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Chartreuse verte,2,18.00,0.05,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Jack's New England Clam Chowder,3,9.65,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Spegesild,3,12.00,0.02,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Filo Mix,2,7.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Pâté chinois,2,24.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Camembert Pierrot,2,34.00,0.06,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Wimmers gute Semmelknödel,2,33.25,0.03,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Louisiana Hot Spiced Okra,1,17.00,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Röd Kaviar,2,15.00,0.01,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Rhönbräu Klosterbier,4,7.75,0,8.53
+11077,Rattlesnake Canyon Grocery,1996-06-05,Original Frankfurter grüne Soße,2,13.00,0,8.53

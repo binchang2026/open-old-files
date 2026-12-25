@@ -6,6 +6,7 @@ Free web page that opens old database files in the browser. No upload, no sign-u
 - Fixes garbled text: 25 old character sets, the user clicks the line they can read
 - Checks: hidden rows, deleted rows, impossible dates, lost numbers, cut or custom characters
 - Saves: Excel (.xlsx) or CSV (UTF-8)
+- Odoo import: groups order lines so one order stays one order, turns 0.25 discounts into 25, writes ISO dates, saves a CSV for Odoo import (odoo-import.html)
 - Limits: no forms, queries or reports; does not break passwords; password-protected Paradox tables and SQLite .db files are not opened; Oracle .dbf data files are not supported
 
 - https://binchang2026.github.io/open-old-files/
@@ -20,6 +21,8 @@ Free web page that opens old database files in the browser. No upload, no sign-u
 - https://binchang2026.github.io/open-old-files/zh-garbled.html
 - https://binchang2026.github.io/open-old-files/help.html
 - https://binchang2026.github.io/open-old-files/zh-help.html
+- https://binchang2026.github.io/open-old-files/odoo-import.html
+- https://binchang2026.github.io/open-old-files/zh-odoo-import.html
 
 Done-for-you conversion with record counts: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
 Maker and contact: https://binchang2026.github.io/open-old-files/author.html
