@@ -2,7 +2,7 @@
 
 Free web page that opens old database files in the browser. No upload, no sign-up.
 
-- Opens: .dbf (dBase II to 7, FoxPro, Visual FoxPro, Clipper) with .dbt and .fpt memo files; Paradox .db tables (version 3 and later) with .mb memos; .mdb and .accdb (Access 97 to 2019, tables only)
+- Opens: .dbf (dBase II to 7, FoxPro, Visual FoxPro, Clipper) with .dbt and .fpt memo files; Paradox .db tables (version 3 and later) with .mb memos; .mdb and .accdb (Access 97 to 2019, tables, and the files stored in attachment fields)
 - Fixes garbled text: 25 old character sets, the user clicks the line they can read
 - Checks: hidden rows, deleted rows, impossible dates, lost numbers, cut or custom characters
 - Saves: Excel (.xlsx) or CSV (UTF-8)
