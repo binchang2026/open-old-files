@@ -134,7 +134,7 @@ function dbf0(buf,memoBuf,name){
 const PV={3:'Paradox 3',4:'Paradox 3.5',5:'Paradox 4',6:'Paradox 4',7:'Paradox 4',8:'Paradox 4',9:'Paradox 4',10:'Paradox 5',11:'Paradox 5',12:'Paradox 7'};
 const PT={1:'C',2:'D',3:'I',4:'I',5:'N',6:'N',9:'L',12:'M',13:'G',14:'M',15:'G',16:'G',20:'C',21:'@',22:'+',23:'N',24:'G'};
 const PCP={437:'cp437',850:'cp850',852:'cp852',857:'cp857',860:'cp860',861:'cp861',863:'cp863',865:'cp865',866:'cp866',737:'cp737',932:'shift_jis',936:'gbk',949:'euc-kr',950:'big5',874:'windows-874',1250:'windows-1250',1251:'windows-1251',1252:'windows-1252',1253:'windows-1253',1254:'windows-1254',1255:'windows-1255',1256:'windows-1256',1257:'windows-1257'};
-function isPx(b){if(b.length<0x58||![0,2].includes(b[4])||!(b[5]>=1&&b[5]<=32)||!(b[0x39]>=3&&b[0x39]<=12))return false;const v=new DataView(b.buffer,b.byteOffset),h=v.getUint16(2,true),n=v.getUint16(0x21,true);return h>=0x60&&h<=b.length&&n>0&&n<=255&&v.getUint16(0,true)>0}
+function isPx(b,size=b.length){if(b.length<0x58||![0,2].includes(b[4])||!(b[5]>=1&&b[5]<=32)||!(b[0x39]>=3&&b[0x39]<=12))return false;const v=new DataView(b.buffer,b.byteOffset),h=v.getUint16(2,true),n=v.getUint16(0x21,true);return h>=0x60&&h<=size&&n>0&&n<=255&&v.getUint16(0,true)>0}
 function px(buf,memoBuf,name){
   const b=new Uint8Array(buf),v=new DataView(buf);if(!isPx(b))throw Error('notdbf');
   const rl=v.getUint16(0,true),hl=v.getUint16(2,true),bl=b[5]*1024,head=v.getUint32(6,true),ver=b[0x39],n=v.getUint16(0x21,true),four=ver>=5;
@@ -203,7 +203,7 @@ function looks(b,size){const s=String.fromCharCode(...b.subarray(0,24));if(b[0]=
   if(/^(Rar!|7z\xbc\xaf|MSCF|\x60\xea|\x1f\x8b)/.test(s)||/^..-l[hz][0-9ds]-/s.test(s))return'arc';if(s.startsWith('SQLite format 3'))return'sqlite';if(b[0]===0xd0&&b[1]===0xcf)return'ole';
   if(b.length<66)return null;const v=new DataView(b.buffer,b.byteOffset,b.length),hl=v.getUint16(8,true),rl=v.getUint16(10,true),n=v.getUint32(4,true);
   if(b[0]in VER&&b[0]!==2&&hl>=65&&rl>1&&hl<=size+1&&hl+n*rl<=size+rl+2&&b[2]<=12&&b[3]<=31){const p=(b[0]&7)===4?[68,100]:[32,43];if(/[A-Za-z_\x80-\xff]/.test(String.fromCharCode(b[p[0]]))&&/[A-Z0@+]/.test(String.fromCharCode(b[p[1]])))return'dbf'}
-  return isPx(b)?'px':null}
+  return isPx(b,size)?'px':null}
 async function inflate(part,us){const run=async st=>{const out=[];let k=0,bad=false;const rd=st.pipeThrough(new DecompressionStream('deflate-raw')).getReader();try{for(;;){const{done,value}=await rd.read();if(done)break;out.push(value);k+=value.length;if(k>2e9)throw Error('big')}}catch(e){if(e.message==='big')throw e;bad=true}
     const d=new Uint8Array(k);let o=0;for(const x of out){d.set(x,o);o+=x.length}return{d,bad}};
   let r=await run(part.stream());if(r.bad){const step=part.size>4e7?65536:512;let p=0;const s=await run(new ReadableStream({async pull(c){if(p>=part.size)return c.close();c.enqueue(new Uint8Array(await part.slice(p,p+=step).arrayBuffer()))}}));if(s.d.length>r.d.length)r=s}return us!=null&&r.d.length>us?r.d.slice(0,us):r.d}
