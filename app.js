@@ -18,7 +18,7 @@ document.querySelectorAll('.an .x').forEach(b=>b.onclick=closeAn);
 const pop=$('.pop');function say(h,p,extra){pop.innerHTML=`<div role="dialog" aria-modal="true"><button class="x" aria-label="${S.x}">×</button><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}${extra||''}</div>`;pop.classList.add('on');$('.x',pop).onclick=()=>pop.classList.remove('on');($('input',pop)||$('.x',pop)).focus()}
 pop.onclick=e=>{if(e.target===pop)pop.classList.remove('on')};
 const askMe=zh?`<a class="b y" href="mailto:bin@flowchaintech.com?subject=${encodeURIComponent('舊檔打不開')}">${S.ask}</a>`:`<a class="b y" href="${GIG}" target="_blank" rel="noopener">${S.ask}</a>`;
-let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=c9ab666c';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
+let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=e826a1a7';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
 addEventListener('load',()=>setTimeout(()=>acc().catch(()=>{}),2500));
 /* open files */
 async function take(files){files=[...files];if(!files.length)return;B(.08);const base=f=>f.name.replace(/\.[^.]+$/,'').toLowerCase(),ext=f=>(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
@@ -60,11 +60,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){pop.classList.remove('on');c
 let wt=0;$('.tw').addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-wt<90)return;wt=Date.now();mv[Math.abs(e.deltaX)>Math.abs(e.deltaY)?(e.deltaX>0?'cr':'cl'):(e.deltaY>0?'rd':'ru')]();draw()},{passive:false});
 let tx,ty;$('.tw').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});$('.tw').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(x),Math.abs(y))<40)return;mv[Math.abs(x)>Math.abs(y)?(x<0?'cr':'cl'):(y<0?'rd':'ru')]();draw()},{passive:true});
 /* click the line you can read */
-function enc(){const T=L[cur],box=$('.en');const on=T.kind!=='access'&&!T.ascii;box.classList.toggle('on',on);if(!on){draw();return}
+function enc(){const T=L[cur],box=$('.en');const on=!T.ascii;box.classList.toggle('on',on);if(!on){draw();return}
   const st=()=>({bad:0,cut:0,own:0}),hi=x=>x.reduce((a,c)=>a+(c>127),0);const top6=T.guess.slice(0,7).map(g=>g.enc);const P=T.samples.slice(0,120).map((x,i)=>{const v=new Set(top6.map(e=>OF.dec(x,0,x.length,e,st())));return[i,v.size*4+Math.min(hi(x),10)-(x.length>18?(x.length-18)*1.5:0)-(x.length<4?8:0)-(/[\[\ufffd]/.test(OF.dec(x,0,x.length,T.best,st()))?20:0)]}).sort((a,b)=>b[1]-a[1]).slice(0,12).map(a=>a[0]);const s=T.samples[P[si%P.length]];
   const seen=new Map(),order=[T.best,...T.guess.map(g=>g.enc).filter(e=>e!==T.best)];for(const e of order){const t=OF.dec(s,0,s.length,e,st());const all=T.samples.slice(0,80).map(x=>OF.dec(x,0,x.length,e,st())).join('\n');if(!seen.has(all))seen.set(all,[e,t])}
   const V=[...seen.values()],n=innerWidth<=820&&innerHeight>innerWidth?4:innerWidth<1100?4:5;if(ep*n>=V.length)ep=0;let page=V.slice(ep*n,ep*n+n);
-  const lst=$('.ls');lst.innerHTML='';page.forEach(([e,t])=>{const b=document.createElement('button');b.setAttribute('aria-pressed',e===T.enc);b.innerHTML=`<b>${esc(t.trim())}</b><small>${esc(LAB[e]||e)}</small>`;b.onclick=()=>{T.setEnc(e);T.mark=null;widths(T);draw();enc();check()};lst.append(b)});
+  const lst=$('.ls');lst.innerHTML='';page.forEach(([e,t])=>{const b=document.createElement('button');b.setAttribute('aria-pressed',e===T.enc);b.innerHTML=`<b>${esc(t.trim())}</b><small>${esc(LAB[e]||e)}</small>`;b.onclick=()=>{T.setEnc(e);T.mark=null;widths(T);draw();if(T.kind==='access')tabs();enc();check()};lst.append(b)});
   $('#em').onclick=()=>{ep=(ep+1)*n>=V.length?0:ep+1;enc()};$('#es').onclick=()=>{si++;enc()};draw()}
 /* damage check */
 async function check(){const T=L[cur],id=++run;const box=$('.is'),big=$('.big');big.innerHTML=nf(T.count)+`<small>${S.rows}</small>`;box.innerHTML=`<div><b>…</b>${S.chk}</div>`;$('#ndel').hidden=true;
@@ -89,5 +89,5 @@ const _tabs=tabs;tabs=function(){_tabs();$('#sa').hidden=L.length<2;const n=nAtt
 function fs(on){document.body.classList.toggle('fs',on);try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch(e){}setTimeout(draw,60);setTimeout(draw,400)}
 $('#fs').onclick=()=>fs(!document.body.classList.contains('fs'));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))fs(false)});
 $('#ct').onclick=()=>{document.body.classList.toggle('chk');if(document.body.classList.contains('chk'))check()};
-$('#cx').onclick=()=>{L=[];for(const k in memoStore)delete memoStore[k];run++;document.body.classList.remove('open','chk','fs');history.replaceState(null,'',location.pathname)};
+$('#cx').onclick=()=>{L=[];$('.sv p').textContent='';for(const k in memoStore)delete memoStore[k];run++;document.body.classList.remove('open','chk','fs');history.replaceState(null,'',location.pathname)};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.body.classList.contains('open')){tabs();enc()}},120)});
