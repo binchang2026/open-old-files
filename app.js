@@ -18,7 +18,7 @@ document.querySelectorAll('.an .x').forEach(b=>b.onclick=closeAn);
 const pop=$('.pop');function say(h,p,extra){pop.innerHTML=`<div role="dialog" aria-modal="true"><button class="x" aria-label="${S.x}">×</button><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}${extra||''}</div>`;pop.classList.add('on');$('.x',pop).onclick=()=>pop.classList.remove('on');($('input',pop)||$('.x',pop)).focus()}
 pop.onclick=e=>{if(e.target===pop)pop.classList.remove('on')};
 const askMe=zh?`<a class="b y" href="mailto:bin@flowchaintech.com?subject=${encodeURIComponent('舊檔打不開')}">${S.ask}</a>`:`<a class="b y" href="${GIG}" target="_blank" rel="noopener">${S.ask}</a>`;
-let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=e826a1a7';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
+let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=f2b250fd';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
 addEventListener('load',()=>setTimeout(()=>acc().catch(()=>{}),2500));
 /* open files */
 async function take(files){files=[...files];if(!files.length)return;B(.08);const base=f=>f.name.replace(/\.[^.]+$/,'').toLowerCase(),ext=f=>(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
