@@ -64,7 +64,19 @@ function guess(rows){if(!rows.length)return[{enc:'windows-1252',r:1,txt:[]}];
 const iso=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));t.setUTCFullYear(y);return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d};
 const p2=n=>String(n).padStart(2,'0');
 function jd(j){let l=j+68569,n=Math.floor(4*l/146097);l-=Math.floor((146097*n+3)/4);const i=Math.floor(4000*(l+1)/1461001);l=l-Math.floor(1461*i/4)+31;const k=Math.floor(80*l/2447),d=l-Math.floor(2447*k/80);l=Math.floor(k/11);return[100*(n-49)+i+l,k+2-12*l,d]}
-function dbf(buf,memoBuf,name){
+/* a .dbf whose first 32 bytes are damaged ("Not a table"): the column list behind them is enough to work the header out again. Used only when the header as it stands does not fit the rows */
+const FIXED=new WeakSet();
+const flags=(b,hl,rl)=>{const n=Math.floor((b.length-hl)/rl);if(!(rl>1)||hl<33||n<1)return 0;const s=Math.max(1,Math.floor(n/2000));let k=0,g=0;for(let i=0;i<n;i+=s){const x=b[hl+i*rl];k++;if(x===32||x===42)g++}return g/k};
+function rebuild(buf,memoBuf){const b=new Uint8Array(buf);if(b.length<66)return null;let p=32,rl=1,vfp=false,memo=false,cnt=0;
+  while(p+32<=b.length&&b[p]>32&&b[p]!==127&&cnt<255){const t=String.fromCharCode(b[p+11]);if(!'CNDLMFIBYTGOPVQW0'.includes(t))break;let e=p;while(e<p+11&&b[e])e++;if(e-p>10)break;let ok=true;for(let k=p;k<e;k++)if(b[k]<33)ok=false;const len=b[p+16]+(t==='C'?b[p+17]*256:0);if(!ok||!len||(t==='D'&&len!==8)||(t==='L'&&len!==1))break;rl+=len;cnt++;if('IYTVQW0'.includes(t))vfp=true;if(t==='M')memo=true;p+=32}
+  if(!cnt||rl>65500)return null;let best=[0,0];for(const h of[p+1,p+264,p+2,...Array.from({length:600},(_,i)=>p+3+i)]){const f=flags(b,h,rl);if(f>best[0]+.001)best=[f,h];if(f===1)break}if(best[0]<.97)return null;
+  const hl=best[1];let n=Math.floor((b.length-hl)/rl);if(hl===p+264)vfp=true;const m=memoBuf&&memoBuf.byteLength>=24?new DataView(memoBuf):null;const fpt=m&&m.getUint16(6)>0&&Math.abs(m.getUint32(0)*m.getUint16(6)-memoBuf.byteLength)<=Math.max(m.getUint16(6)*2,1024);
+  return{hl,rl,n,ver:vfp?0x30:!memo?3:fpt?0xf5:m&&m.getUint16(20,true)>0&&m.getUint16(20,true)%64===0?0x8b:0x83}}
+function dbf(buf,memoBuf,name){let T=null,er=null,x=null;const b=new Uint8Array(buf);if(!FIXED.has(buf)){try{T=dbf0(buf,memoBuf,name)}catch(e){er=e}if(er&&er.message==='small')throw er}
+  x=rebuild(buf,memoBuf);if(!x){if(er)throw er;return T}
+  const v=new DataView(buf);if(T){const h=v.getUint16(8,true),l=v.getUint16(10,true);if(l===x.rl||flags(b,h,l)>=.97&&T.count*2>x.n)return T}
+  b.fill(0,0,32);b[0]=x.ver;b[1]=100;b[2]=b[3]=1;v.setUint32(4,x.n,true);v.setUint16(8,x.hl,true);v.setUint16(10,x.rl,true);FIXED.add(buf);T=dbf0(buf,memoBuf,name);T.fixed=true;return T}
+function dbf0(buf,memoBuf,name){
   const b=new Uint8Array(buf),v=new DataView(buf);if(b.length<33)throw Error('small');
   const ver=b[0];let head,rl,hl,p,step,F=[];
   if(ver===2){head=v.getUint16(1,true);rl=v.getUint16(6,true);hl=521;p=8;step=16}
