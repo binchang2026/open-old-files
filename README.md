@@ -12,6 +12,7 @@ Open old database files in the browser. Free, no sign-up, nothing is uploaded.
 | .DB | Paradox 3 and later, with .MB memos |
 | .MDB .ACCDB | Access 97 to 2019, tables only |
 
+- **Whole folders:** drop the old program's folder, or a ZIP of it. Every table opens, and all of them save to one Excel file.
 - **Garbled text:** the same line is shown in several alphabets. Click the one you can read. 25 character sets.
 - **Damage check:** hidden rows, deleted rows, impossible dates, lost numbers, cut or custom characters.
 - **Save:** Excel or CSV (UTF-8).

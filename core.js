@@ -194,6 +194,40 @@ function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','ow
   for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
     if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/T.real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
   return Object.assign(c,st)}}
+/* a whole folder comes from one old program, so its tables share one alphabet: guess from all the text together, and let a table keep its own only when the shared one clearly does not fit */
+function pool(Ts){Ts=Ts.filter(T=>T.kind!=='access'&&!T.ascii&&T.samples);if(Ts.length<2)return null;const s=[],ld={},mid=Ts.map(T=>T.samples.length).sort((a,b)=>a-b)[Ts.length>>1],cap=Math.max(8,mid*4);for(let i=0;i<cap&&s.length<500;i++)for(const T of Ts)if(T.samples[i])s.push(T.samples[i]);for(const T of Ts)if(T.ld)ld[T.ld]=(ld[T.ld]||0)+1;
+  const P={ld:(Object.entries(ld).sort((a,b)=>b[1]-a[1])[0]||[null])[0],sample:()=>s};settle(P);if(Ts.filter(T=>T.guess[0].enc===P.enc).length<Math.max(1,Ts.length*.08))return null;
+  for(const T of Ts){const g=T.guess.find(x=>x.enc===P.enc);if(g&&T.guess[0].r-g.r<=(T.samples.length<12?.55:.035)){T.setEnc(P.enc);T.best=P.enc}}return P.enc}
+/* what a file is, judged by its first bytes and its size, never by its name */
+function looks(b,size){const s=String.fromCharCode(...b.subarray(0,24));if(b[0]===0&&b[1]===1&&/^(Standard (Jet|ACE) DB|Jet System DB)/.test(s.slice(4)))return'jet';if(s.startsWith('PK\x03\x04')||s.startsWith('PK\x05\x06'))return'zip';
+  if(/^(Rar!|7z\xbc\xaf|MSCF|\x60\xea|\x1f\x8b)/.test(s)||/^..-l[hz][0-9ds]-/s.test(s))return'arc';if(s.startsWith('SQLite format 3'))return'sqlite';if(b[0]===0xd0&&b[1]===0xcf)return'ole';
+  if(b.length<66)return null;const v=new DataView(b.buffer,b.byteOffset,b.length),hl=v.getUint16(8,true),rl=v.getUint16(10,true),n=v.getUint32(4,true);
+  if(b[0]in VER&&b[0]!==2&&hl>=65&&rl>1&&hl<=size+1&&hl+n*rl<=size+rl+2&&b[2]<=12&&b[3]<=31){const p=(b[0]&7)===4?[68,100]:[32,43];if(/[A-Za-z_\x80-\xff]/.test(String.fromCharCode(b[p[0]]))&&/[A-Z0@+]/.test(String.fromCharCode(b[p[1]])))return'dbf'}
+  return isPx(b)?'px':null}
+async function inflate(part,us){const run=async st=>{const out=[];let k=0,bad=false;const rd=st.pipeThrough(new DecompressionStream('deflate-raw')).getReader();try{for(;;){const{done,value}=await rd.read();if(done)break;out.push(value);k+=value.length;if(k>2e9)throw Error('big')}}catch(e){if(e.message==='big')throw e;bad=true}
+    const d=new Uint8Array(k);let o=0;for(const x of out){d.set(x,o);o+=x.length}return{d,bad}};
+  let r=await run(part.stream());if(r.bad){const step=part.size>4e7?65536:512;let p=0;const s=await run(new ReadableStream({async pull(c){if(p>=part.size)return c.close();c.enqueue(new Uint8Array(await part.slice(p,p+=step).arrayBuffer()))}}));if(s.d.length>r.d.length)r=s}return us!=null&&r.d.length>us?r.d.slice(0,us):r.d}
+/* the end of the .zip is gone (a copy that stopped half way): walk the entries from the front */
+async function walkZip(blob){if(blob.size>1.5e9)throw Error('zipcut');const b=new Uint8Array(await blob.arrayBuffer()),v=new DataView(b.buffer),L=[],sig=(p,k)=>b[p]===0x50&&b[p+1]===0x4b&&b[p+2]===k&&b[p+3]===k+1;let p=0;
+  while(p+30<=b.length&&L.length<1e5){if(!sig(p,3)){if(sig(p,1))break;p++;continue}const flag=v.getUint16(p+6,true),nl=v.getUint16(p+26,true),xl=v.getUint16(p+28,true),x={flag,mth:v.getUint16(p+8,true),crc:v.getUint32(p+14,true),cs:v.getUint32(p+18,true),us:v.getUint32(p+22,true),off:p,raw:b.slice(p+30,p+30+nl)},a=p+30+nl+xl;if(!nl||nl>1024||a>b.length)break;
+    if(flag&8||x.cs===0xffffffff){let q=a;while(q<b.length&&!sig(q,3)&&!sig(q,1)&&!(b[q]===0x50&&b[q+1]===0x4b&&b[q+2]===7&&b[q+3]===8))q++;x.cs=q-a;x.us=null;x.crc=q+8<=b.length&&b[q+2]===7?v.getUint32(q+4,true):null}
+    L.push(x);p=a+x.cs}
+  if(!L.length)throw Error('zipcut');L.cut=true;return L}
+/* list what a .zip holds. Entries are unpacked one at a time, when asked for */
+async function unzip(blob){const get=async(a,z)=>new Uint8Array(await blob.slice(a,z).arrayBuffer());let L;try{L=await listZip(blob,get)}catch(e){if(e.message!=='zipcut')throw e;L=await walkZip(blob)}
+  const odd=L.filter(x=>!(x.flag&0x800)&&x.raw.some(b=>b>127)).map(x=>x.raw),en=odd.length?guess(odd.slice(0,200))[0].enc:'cp437';
+  const out=L.map(x=>{const path=dec(x.raw,0,x.raw.length,x.flag&0x800?'utf-8':en).replace(/\\/g,'/').replace(/^\/+/,''),cut=path.lastIndexOf('/');
+    return{name:path.slice(cut+1),dir:cut<0?'':path.slice(0,cut),size:x.us==null?x.cs:x.us,isDir:path.endsWith('/')||path==='',locked:!!(x.flag&1),old:![0,8].includes(x.mth),
+      async ab(){if(x.flag&1)throw Error('zippw');if(![0,8].includes(x.mth))throw Error('zipold');if(x.us>2e9)throw Error('big');const h=await get(x.off,x.off+30),hv=new DataView(h.buffer);if(h.length<30||hv.getUint32(0,true)!==0x04034b50)throw Error('zipbad');const a=x.off+30+hv.getUint16(26,true)+hv.getUint16(28,true),part=blob.slice(a,a+x.cs);let d;
+        d=x.mth?await inflate(part,x.us):new Uint8Array(await part.arrayBuffer());if(!d.length&&x.us)throw Error('zipbad');
+        this.hurt=x.crc==null||((crc(d)^0xffffffff)>>>0)!==x.crc||x.us!=null&&d.length!==x.us;return d.buffer}}}).filter(x=>!x.isDir&&!/^__MACOSX(\/|$)/.test(x.dir)&&!x.name.startsWith('._'));out.cut=!!L.cut;return out}
+async function listZip(blob,get){const size=blob.size,U32=0xffffffff;const from=Math.max(0,size-65557),t=await get(from,size),tv=new DataView(t.buffer);let e=t.length-22;while(e>=0&&tv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zipcut');
+  let n=tv.getUint16(e+10,true),cl=tv.getUint32(e+12,true),co=tv.getUint32(e+16,true);const big=(v,o)=>v.getUint32(o,true)+v.getUint32(o+4,true)*4294967296;
+  if((n===0xffff||cl===U32||co===U32)&&e>=20&&tv.getUint32(e-20,true)===0x07064b50){const o=big(tv,e-12),h=await get(o,o+56),hv=new DataView(h.buffer);if(h.length<56||hv.getUint32(0,true)!==0x06064b50)throw Error('zipcut');n=big(hv,32);cl=big(hv,40);co=big(hv,48)}
+  const c=await get(co,co+cl),v=new DataView(c.buffer),L=[];let p=0;for(let i=0;i<n&&p+46<=c.length&&v.getUint32(p,true)===0x02014b50;i++){const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),ml=v.getUint16(p+32,true),x={flag:v.getUint16(p+8,true),mth:v.getUint16(p+10,true),crc:v.getUint32(p+16,true),cs:v.getUint32(p+20,true),us:v.getUint32(p+24,true),off:v.getUint32(p+42,true),raw:c.slice(p+46,p+46+nl)};
+    for(let q=p+46+nl,end=q+xl;q+4<=end;){const id=v.getUint16(q,true),ln=v.getUint16(q+2,true);if(id===1){let o=q+4;for(const k of['us','cs','off'])if(x[k]===U32&&o+8<=q+4+ln){x[k]=big(v,o);o+=8}}q+=4+ln}
+    L.push(x);p+=46+nl+xl+ml}
+  if(!L.length&&n)throw Error('zipcut');return L}
 /* writers */
 const q=s=>/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 async function csv(T,keep,tick){const parts=['\ufeff'+T.names().map(q).join(',')+(keep?',_deleted':'')+'\r\n'];let buf='',t=Date.now(),n=0;
@@ -253,5 +287,5 @@ function access(R,name){const t=R.getTable(name),C=t.getColumns(),G=R.raw?old97(
   /* one broken cell must not cost the whole table: read strictly first, then again skipping only what is broken */
   const lost={cell:0,gone:0},load=()=>{if(D)return D;try{D=t.getData()}catch(e){const a=[MDB.lost,MDB.rows,MDB.pages];try{D=t.getData({ignoreCorruptValues:true})}catch(e2){D=[];MDB.pages++}lost.cell=MDB.lost-a[0];lost.gone=MDB.pages>a[2]?Math.max(MDB.rows-a[1],t.rowCount-D.length,1):MDB.rows-a[1]}return D};
   const T={kind:'access',get name(){return tx(name)},version:'Access',head:t.rowCount,cols:C.map(c=>({type:ty[c.type]||'C',len:Math.min(c.size||20,60),dec:0,raw:c.type})),ascii:G?G.ascii:true,get enc(){return G?G.enc:'utf-8'},get best(){return G.best},get guess(){return G.guess},get samples(){return G.samples},get count(){return load().length},get real(){return load().length},rowCount:t.rowCount,names:()=>C.map(c=>tx(c.name)),row:i=>{const r=load()[i];const a=C.map(c=>val(r[c.name]));a.del=false;return a},setEnc(e){G&&G.setEnc(e)},check:async()=>({live:load().length,cell:lost.cell,gone:lost.gone,del:0,bad:0,cut:0,own:0,over:0,num:0,date:0,memo:0,nomemo:0,ex:[]})};if(G&&!G.ascii){checker(T,C,()=>false,(c,i,st)=>{const x=load()[i][c.name];return typeof x==='string'?tx(x,st):''});const ck=T.check;T.check=async p=>{const r=await ck(p);return r&&Object.assign(r,{cell:lost.cell,gone:lost.gone})}}return T}
-return{dbf,px,isPx,csv,xlsx,zip,files,access,dec,guess,score,ENC,VER,LD,enc8,q}})();
+return{dbf,px,isPx,pool,looks,unzip,csv,xlsx,zip,files,access,dec,guess,score,ENC,VER,LD,enc8,q}})();
 
