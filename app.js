@@ -18,11 +18,11 @@ document.querySelectorAll('.an .x').forEach(b=>b.onclick=closeAn);
 const pop=$('.pop');function say(h,p,extra){pop.innerHTML=`<div role="dialog" aria-modal="true"><button class="x" aria-label="${S.x}">×</button><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}${extra||''}</div>`;pop.classList.add('on');$('.x',pop).onclick=()=>pop.classList.remove('on');($('input',pop)||$('.x',pop)).focus()}
 pop.onclick=e=>{if(e.target===pop)pop.classList.remove('on')};
 const askMe=zh?`<a class="b y" href="mailto:bin@flowchaintech.com?subject=${encodeURIComponent('舊檔打不開')}">${S.ask}</a>`:`<a class="b y" href="${GIG}" target="_blank" rel="noopener">${S.ask}</a>`;
-let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=7d0321fb';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
+let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=b99f420e';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
 addEventListener('load',()=>setTimeout(()=>acc().catch(()=>{}),2500));
 /* open files: loose files, a whole folder, or a .zip */
 const wrap=(f,dir)=>({name:f.name,dir:dir||'',size:f.size,blob:f,ab:()=>f.arrayBuffer()}),ext=f=>(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase(),stem=f=>f.name.replace(/\.[^.]+$/,''),key=f=>(f.dir?f.dir+'/':'')+stem(f).toLowerCase(),last=k=>k.split('/').pop();
-const NOTE=/^(dbt|fpt|smt|mb)$/,SIDE=/^(cdx|ndx|ntx|mdx|idx|ldb|laccdb|px|val|tv|fam|lck|[xy][0-9g][0-9a-f])$/,FORM=/^(pjx|scx|vcx|frx|lbx|mnx|dbc|pjt|sct|vct|frt|lbt|mnt|dct|dcx)$/,ACC=/^(mdb|accdb|mde|accde)$/;
+const NOTE=/^(dbt|fpt|smt|mb)$/,SIDE=/^(cdx|ndx|ntx|mdx|idx|ldb|laccdb|px|val|tv|fam|lck|[xy][0-9g][0-9a-f])$/,FORM=/^(pjx|scx|vcx|frx|lbx|mnx|dbc|pjt|sct|vct|frt|lbt|mnt|dct|dcx)$/,ACC=/^(mdb|accdb|mde|accde|eapx?)$/;
 let batch=0,taking=false;
 async function take(files,bulk){if(taking)return;files=[...files].map(f=>f.ab?f:wrap(f));if(!files.length)return;taking=true;try{await take2(files,bulk)}finally{taking=false;B(1)}}
 async function take2(files,bulk){B(.04);const flat=[],fail=[],hurt=[];let err=null,others=0;
