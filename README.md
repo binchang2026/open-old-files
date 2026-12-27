@@ -19,6 +19,17 @@ Open old database files in the browser. Free, no sign-up, nothing is uploaded.
 
 Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox](https://binchang2026.github.io/open-old-files/paradox.html) | [Access](https://binchang2026.github.io/open-old-files/mdb.html) | [Garbled text](https://binchang2026.github.io/open-old-files/garbled.html) | [Help](https://binchang2026.github.io/open-old-files/help.html)
 
+## For AI agents: DBF, Paradox and Access over MCP
+
+[`agent/old-files.js`](agent/) lets an AI agent list the tables in old database files, read rows, convert them to CSV and fix garbled text. One Node file, no driver, nothing to install, no network. It runs as an MCP server or from the command line:
+
+```
+curl -O https://binchang2026.github.io/open-old-files/agent/old-files.js
+node old-files.js --call list_tables '{"path":"/data"}'
+```
+
+How to connect it, what it was compared with and what it cannot do: [agent/README.md](agent/README.md)
+
 A file that does not open? Please [open an issue](https://github.com/binchang2026/open-old-files/issues) and describe it. Do not attach private data.
 
 Access files are read with [mdb-reader](https://github.com/andipaetzold/mdb-reader) (MIT). The Paradox reader follows the public format notes by Randy Beck and Kevin Mitchell.

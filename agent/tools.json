@@ -1,0 +1,572 @@
+{
+ "name": "old-files",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/open-old-files/",
+ "run": {
+  "mcp": "node old-files.js <folder>",
+  "one_call": "node old-files.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "list_tables",
+   "title": "List tables in old database files",
+   "description": "What is inside old database files: dBase, FoxPro, Clipper (.dbf), Paradox (.db) and Access 97 to 2019 (.mdb, .accdb). Takes one file, a folder or a .zip. Gives tables, row counts, columns and the character set.",
+   "limits": "Tables only: no forms, queries or reports. Up to 500 MB a file.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of an old database file, a folder, or a .zip"
+     },
+     "character_set": {
+      "type": "string",
+      "enum": [
+       "utf-8",
+       "big5",
+       "gbk",
+       "shift_jis",
+       "euc-jp",
+       "euc-kr",
+       "windows-1251",
+       "cp866",
+       "koi8-r",
+       "windows-1250",
+       "cp852",
+       "windows-1252",
+       "cp850",
+       "cp437",
+       "cp860",
+       "cp865",
+       "windows-1253",
+       "cp737",
+       "windows-1254",
+       "cp857",
+       "windows-1255",
+       "windows-1256",
+       "windows-874",
+       "windows-1257",
+       "big5-hkscs"
+      ],
+      "description": "Force a character set. Leave out to let the tool work it out"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "tables": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "table": {
+         "type": "string"
+        },
+        "file": {
+         "type": "string"
+        },
+        "made_by": {
+         "type": "string"
+        },
+        "rows": {
+         "type": "integer"
+        },
+        "deleted_rows": {
+         "type": "integer"
+        },
+        "columns": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           },
+           "type": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "name",
+           "type"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "character_set": {
+         "type": "string"
+        },
+        "character_set_unsure": {
+         "type": "boolean"
+        },
+        "header_was_repaired": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "table",
+        "file",
+        "made_by",
+        "rows",
+        "deleted_rows",
+        "columns",
+        "character_set",
+        "character_set_unsure",
+        "header_was_repaired"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "not_read": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "file",
+        "why"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "tables",
+     "not_read"
+    ]
+   }
+  },
+  {
+   "name": "read_rows",
+   "title": "Read rows from an old table",
+   "description": "Read rows as text, page by page, to look at the data before converting it.",
+   "limits": "Every value comes back as text; dates as YYYY-MM-DD. A cell over 2,000 characters is cut here, not in convert_to_csv. Rows the old program marked as deleted are listed in deleted_row_numbers.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of an old database file, a folder, or a .zip"
+     },
+     "table": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Table id from list_tables. Needed when there is more than one"
+     },
+     "first_row": {
+      "type": "integer",
+      "description": "Row to start at, from 1",
+      "minimum": 1,
+      "maximum": 1000000000,
+      "default": 1
+     },
+     "how_many": {
+      "type": "integer",
+      "description": "Rows to return",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 20
+     },
+     "character_set": {
+      "type": "string",
+      "enum": [
+       "utf-8",
+       "big5",
+       "gbk",
+       "shift_jis",
+       "euc-jp",
+       "euc-kr",
+       "windows-1251",
+       "cp866",
+       "koi8-r",
+       "windows-1250",
+       "cp852",
+       "windows-1252",
+       "cp850",
+       "cp437",
+       "cp860",
+       "cp865",
+       "windows-1253",
+       "cp737",
+       "windows-1254",
+       "cp857",
+       "windows-1255",
+       "windows-1256",
+       "windows-874",
+       "windows-1257",
+       "big5-hkscs"
+      ],
+      "description": "Force a character set. Leave out to let the tool work it out"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "table": {
+      "type": "string"
+     },
+     "columns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "row_numbers": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "deleted_row_numbers": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "rows_in_file": {
+      "type": "integer"
+     },
+     "next_row": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "character_set": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "table",
+     "columns",
+     "rows",
+     "row_numbers",
+     "deleted_row_numbers",
+     "rows_in_file",
+     "next_row",
+     "character_set"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_csv",
+   "title": "Convert old tables to CSV",
+   "description": "Write each table as a UTF-8 CSV file and report every damaged or doubtful value found. The old files are not changed.",
+   "limits": "Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of an old database file, a folder, or a .zip"
+     },
+     "out_folder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Folder for the CSV files. Made if missing. Files already there are never overwritten"
+     },
+     "table": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "One table id from list_tables. Leave out to convert all"
+     },
+     "include_deleted_rows": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also write rows the old program marked as deleted, with a _deleted column"
+     },
+     "character_set": {
+      "type": "string",
+      "enum": [
+       "utf-8",
+       "big5",
+       "gbk",
+       "shift_jis",
+       "euc-jp",
+       "euc-kr",
+       "windows-1251",
+       "cp866",
+       "koi8-r",
+       "windows-1250",
+       "cp852",
+       "windows-1252",
+       "cp850",
+       "cp437",
+       "cp860",
+       "cp865",
+       "windows-1253",
+       "cp737",
+       "windows-1254",
+       "cp857",
+       "windows-1255",
+       "windows-1256",
+       "windows-874",
+       "windows-1257",
+       "big5-hkscs"
+      ],
+      "description": "Force a character set. Leave out to let the tool work it out"
+     }
+    },
+    "required": [
+     "path",
+     "out_folder"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "table": {
+         "type": "string"
+        },
+        "csv": {
+         "type": "string"
+        },
+        "rows": {
+         "type": "integer"
+        },
+        "columns": {
+         "type": "integer"
+        },
+        "deleted_rows_left_out": {
+         "type": "integer"
+        },
+        "character_set": {
+         "type": "string"
+        },
+        "character_set_unsure": {
+         "type": "boolean"
+        },
+        "problems": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "count": {
+            "type": "integer"
+           },
+           "what": {
+            "type": "string"
+           },
+           "examples": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "row": {
+               "type": "integer"
+              },
+              "column": {
+               "type": "string"
+              },
+              "value": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "row",
+              "column",
+              "value"
+             ],
+             "additionalProperties": false
+            }
+           }
+          },
+          "required": [
+           "count",
+           "what",
+           "examples"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "table",
+        "csv",
+        "rows",
+        "columns",
+        "deleted_rows_left_out",
+        "character_set",
+        "character_set_unsure",
+        "problems"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "not_read": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "file",
+        "why"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "files",
+     "not_read"
+    ]
+   }
+  },
+  {
+   "name": "fix_text_encoding",
+   "title": "Fix a garbled text file",
+   "description": "For a .txt or .csv that shows strange characters: works out the old character set (Chinese, Japanese, Korean, Russian, Central European, Greek, Turkish, Hebrew, Arabic, Thai and more) and can save a UTF-8 copy.",
+   "limits": "Works on the original bytes. If a program already saved the garbled text as UTF-8, the damage is in the file and this cannot undo it. Up to 100 MB.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the text file"
+     },
+     "save_as": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Where to save the UTF-8 copy. Leave out to only look. Never overwrites"
+     },
+     "character_set": {
+      "type": "string",
+      "enum": [
+       "utf-8",
+       "big5",
+       "gbk",
+       "shift_jis",
+       "euc-jp",
+       "euc-kr",
+       "windows-1251",
+       "cp866",
+       "koi8-r",
+       "windows-1250",
+       "cp852",
+       "windows-1252",
+       "cp850",
+       "cp437",
+       "cp860",
+       "cp865",
+       "windows-1253",
+       "cp737",
+       "windows-1254",
+       "cp857",
+       "windows-1255",
+       "windows-1256",
+       "windows-874",
+       "windows-1257",
+       "big5-hkscs"
+      ],
+      "description": "Force a character set. Leave out to let the tool work it out"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "character_set": {
+      "type": "string"
+     },
+     "unsure": {
+      "type": "boolean"
+     },
+     "preview": {
+      "type": "string"
+     },
+     "unreadable_characters": {
+      "type": "integer"
+     },
+     "other_candidates": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "character_set": {
+         "type": "string"
+        },
+        "preview": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "character_set",
+        "preview"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "saved_as": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "character_set",
+     "unsure",
+     "preview",
+     "unreadable_characters",
+     "other_candidates",
+     "saved_as"
+    ]
+   }
+  }
+ ]
+}

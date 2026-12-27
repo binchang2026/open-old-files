@@ -27,3 +27,9 @@ Free web page that opens old database files in the browser. No upload, no sign-u
 
 Done-for-you conversion with record counts: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
 Maker and contact: https://binchang2026.github.io/open-old-files/author.html
+
+## For AI agents
+
+- https://binchang2026.github.io/open-old-files/agent/old-files.js : opens the same files from the command line or as an MCP server on stdio. One Node file, no packages, no network, free to use. `node old-files.js --call list_tables '{"path":"/data"}'`
+- https://binchang2026.github.io/open-old-files/agent/tools.json : every tool with input schema, output schema and limits
+- https://github.com/binchang2026/open-old-files/tree/main/agent : how to connect and how it was checked
