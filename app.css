@@ -63,3 +63,4 @@ html[lang^=zh] h1 em{display:inline-block}
 .kp{display:flex;gap:9px;align-items:center;font-weight:700;font-size:15px;cursor:pointer}.pop .kp input{width:22px;height:22px;accent-color:var(--m);flex:none;padding:0}.two{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}.two .b{flex:1}.two .b.k{background:var(--k);color:#fff}.tabs button:only-of-type,.tabs .al+button:last-child{flex:0 1 auto}
 @media(max-height:500px) and (orientation:landscape){.pop{padding:10px}.pop>div{padding:14px 18px;gap:6px}.pop h2{font-size:18px}.pop p{font-size:13.5px;line-height:1.35}.pop .hint{display:none}.pop .x{top:4px;right:6px}.tn button,.pop .tn input{height:40px}}
 @media(min-width:821px) and (max-width:1120px){.qs .by{display:none}}
+@media(max-width:400px){.top{gap:8px;font-size:13px}.top nav{gap:5px}}@media(max-width:345px){.top{gap:6px;font-size:11.5px}.top nav{gap:4px}.brand svg{width:22px;height:22px}}
