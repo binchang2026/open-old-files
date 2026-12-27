@@ -1,0 +1,23 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/old-files",
+ "title": "Open old database files",
+ "description": "Read dBase, FoxPro, Clipper, Paradox and Access tables, convert to CSV, fix garbled text. Offline.",
+ "version": "1.0.2",
+ "websiteUrl": "https://binchang2026.github.io/open-old-files/",
+ "repository": {
+  "url": "https://github.com/binchang2026/open-old-files",
+  "source": "github",
+  "subfolder": "agent"
+ },
+ "packages": [
+  {
+   "registryType": "mcpb",
+   "identifier": "https://github.com/binchang2026/open-old-files/releases/download/old-files-v1.0.2/old-files.mcpb",
+   "fileSha256": "016b432462acff4507c80cf7db30cd43c0453900d18e1430824cc7c0b82aa374",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
+}
