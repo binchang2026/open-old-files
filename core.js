@@ -208,7 +208,7 @@ function px(buf,memoBuf,name){
       else if(f.t===9){if(b[a]&&b[a]!==128&&b[a]!==129)return j}}return-1};
   settle(T);T.count=R.length;checker(T,F,i=>false,(f,i,st)=>cell(f,R[i],st));return T}
 /* a note with zero bytes in it lost those letters. Some programs do put zeros in their notes: checker() drops this when many notes have them */
-function hole(m,a,z,st){if(!st)return;st.notes=(st.notes||0)+1;for(let k=a;k<z;k++)if(!m[k]){st.hole++;return}}
+function hole(m,a,z,st){if(!st)return;st.notes=(st.notes||0)+1;let g=0;for(let k=a;k<z;k++)if(!m[k])g++;if(g){st.hole++;st.gap=g}}
 /* control codes no text needs; 20 and 21 are the paragraph signs of the DOS alphabet */
 const ctl=x=>x&&x<32&&(x<9||x>13)&&x!==20&&x!==21;
 /* pieces of 512 bytes, the unit a disk loses, that hold only zeros. An empty column is zeros too, so a piece only counts when the columns under it are hardly ever empty in the other rows */
@@ -222,10 +222,10 @@ function settle(T){let rows=T.sample();if(!rows.length)rows=T.sample(300,1);/* t
   if(L&&!T.ascii){const g=T.guess.find(x=>x.enc===L);if(g&&g.r>T.guess[0].r-.18&&g.bad<=T.guess[0].bad+1)best=L;else if(!g&&T.guess[0].r<.5)best=L}
   T.enc=T.best=best;T.setEnc=e=>{T.enc=e}}
 function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo','hole'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc,Z=[],J=[],W=T.wiped?T.wiped():new Map();let t=Date.now();
-  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;if(T.junk&&J.length<=T.real*.05+1&&!W.has(i)){const j=T.junk(i);if(j>=0)J.push([i+1,j])}if(T.zero&&Z.length<=T.real*.02+1&&!W.has(i)){const j=T.zero(i);if(j>=0)Z.push([i+1,j])}for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
+  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;if(T.junk&&J.length<=T.real*.05+1&&!W.has(i)){const j=T.junk(i);if(j>=0)J.push([i+1,j])}if(T.zero&&Z.length<=T.real*.02+1&&!W.has(i)){const j=T.zero(i);if(j>=0)Z.push([i+1,j])}for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,k==='hole'?`[wiped: ${st.gap} zero bytes] ${s}`:s])})}
     if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/T.real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
   if(Z.length&&T.real>=8&&Z.length<=Math.max(1,T.real*.02)){c.zero=Z.length;for(const[i,j]of Z)if(c.ex.length<5000)c.ex.push([i,N[j],'zero',get(C[j],i-1,null)])}
-  const few=st.hole<=Math.max(1,(st.notes||0)*(T.sized?.6:.3));c.ex=c.ex.filter(x=>x[2]!=='hole'||few&&(x[2]='memo'));if(few)st.memo+=st.hole;delete st.hole;delete st.notes;
+  const few=st.hole<=Math.max(1,(st.notes||0)*(T.sized?.6:.3));c.ex=c.ex.filter(x=>x[2]!=='hole'||few&&(x[2]='memo'));if(few)st.memo+=st.hole;delete st.hole;delete st.notes;delete st.gap;
   if(W.size){c.zero=(c.zero||0)+W.size;for(const[i,j]of W)if(c.ex.length<5000)c.ex.push([i+1,N[j],'zero',get(C[j],i,null)])}
   if(J.length&&T.real>=8&&J.length<=Math.max(1,T.real*.05)){c.junk=J.length;for(const[i,j]of J)if(c.ex.length<5000)c.ex.push([i,N[j],'junk',get(C[j],i-1,null)])}
   if(T.half){c.half=1;c.ex.push([T.real+1,'','half',T.half().join(', ')])}
