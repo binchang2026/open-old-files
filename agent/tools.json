@@ -1,6 +1,6 @@
 {
  "name": "old-files",
- "version": "1.0.3",
+ "version": "1.0.4",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/open-old-files/",
  "run": {
@@ -287,7 +287,7 @@
    "name": "convert_to_csv",
    "title": "Convert old tables to CSV",
    "description": "Write each table as a UTF-8 CSV file and report every damaged or doubtful value found. The old files are not changed.",
-   "limits": "Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text.",
+   "limits": "The CSV starts with a byte order mark, which Excel needs; drop it (\\uFEFF) before you parse the file. Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text.",
    "inputSchema": {
     "type": "object",
     "properties": {

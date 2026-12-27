@@ -19,6 +19,7 @@ One file, Node 18 or newer, no driver, no network. It never changes an old file 
    ```
    node "${CLAUDE_PLUGIN_ROOT}/old-files.js" --call convert_to_csv '{"path":"/full/path","out_folder":"/full/path/csv"}'
    ```
+   The CSV starts with a byte order mark, which Excel needs. To add something up from it, drop the mark first: `fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'')`. Use a new, empty `out_folder` inside the working folder.
 4. Garbled text file, not a database:
    ```
    node "${CLAUDE_PLUGIN_ROOT}/old-files.js" --call fix_text_encoding '{"path":"/full/path/list.txt","save_as":"/full/path/list-utf8.txt"}'
