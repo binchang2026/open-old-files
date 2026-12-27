@@ -33,7 +33,7 @@ It never changes an old file and never overwrites a file.
 
 ## How it was checked
 
-About 102,000 cells from public sample files (Northwind and an Access 2007 sample, dBase III, IV and V, FoxPro, Visual FoxPro) were compared with dbfread and mdbtools. The few that differ were checked by hand. 30 Paradox tables, 28 of them public samples from versions 3 to 7, were compared with a second reader written separately: 15,103 cells, no difference except memo texts whose .mb file was missing, which the tool reports. dBase 7 files are read too, but were not compared. Text files in 14 character sets came back exactly. 725 deliberately broken files gave an answer or a clear refusal, with no crash.
+About 102,000 cells from public sample files (Northwind and an Access 2007 sample, dBase III, IV and V, FoxPro, Visual FoxPro) were compared with dbfread and mdbtools. The few that differ were checked by hand. 30 Paradox tables, 28 of them public samples from versions 3 to 7, were compared with a second reader written separately: 15,103 cells, no difference except memo texts whose .mb file was missing, which the tool reports. dBase 7 files are read too, but were not compared. Text files in 14 character sets came back exactly. 725 deliberately broken files gave an answer or a clear refusal, with no crash. Tried on Node 18, 20, 22 and 24.
 
 ## Limits
 
