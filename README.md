@@ -17,7 +17,19 @@ Open old database files in the browser. Free, no sign-up, nothing is uploaded.
 - **Damage check:** hidden rows, deleted rows, impossible dates, lost numbers, cut or custom characters.
 - **Save:** Excel or CSV (UTF-8).
 
-Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox](https://binchang2026.github.io/open-old-files/paradox.html) | [Access](https://binchang2026.github.io/open-old-files/mdb.html) | [Garbled text](https://binchang2026.github.io/open-old-files/garbled.html) | [Help](https://binchang2026.github.io/open-old-files/help.html)
+Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox](https://binchang2026.github.io/open-old-files/paradox.html) | [Access](https://binchang2026.github.io/open-old-files/mdb.html) | [Garbled text](https://binchang2026.github.io/open-old-files/garbled.html) | [Odoo import fix](https://binchang2026.github.io/open-old-files/odoo-import.html): one order became many | [Help](https://binchang2026.github.io/open-old-files/help.html)
+
+## 中文：舊的 DBF、MDB、Paradox 檔怎麼打開
+
+不用裝軟體，也不用 Access。把檔案拖進網頁就看得到，檔案不上傳。
+
+- [DBF 檔](https://binchang2026.github.io/open-old-files/zh-dbf.html)：dBase、FoxPro、Clipper 的舊會計、舊進銷存，連備註（.DBT、.FPT）一起讀
+- [MDB、ACCDB 檔](https://binchang2026.github.io/open-old-files/zh-mdb.html)：沒有 Access 也能看資料表，附件也拿得出來
+- [Paradox 的 .DB 檔](https://binchang2026.github.io/open-old-files/zh-paradox.html)
+- [打開是亂碼](https://binchang2026.github.io/open-old-files/zh-garbled.html)：同一行用好幾種文字各顯示一次，點看得懂的那一行，Big5、GBK、日文、韓文、俄文都有
+- [Odoo 匯入訂單，一張變好幾張](https://binchang2026.github.io/open-old-files/zh-odoo-import.html)：把檔案修好再匯
+
+存成 Excel 或 CSV，附一張清單，寫每張表幾筆、哪裡壞掉。
 
 ## For AI agents: DBF, Paradox and Access over MCP
 
