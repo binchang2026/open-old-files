@@ -96,6 +96,9 @@ function dbf0(buf,memoBuf,name){
   const C=F.filter(f=>f.type!=='0'&&!(fox&&f.flag&1));
   let room=b.length-hl;let real=Math.max(0,Math.floor(room/rl+((room%rl)>=rl-1?1:0)));if(real>head){let r=head;while(r<real&&(b[hl+r*rl]===32||b[hl+r*rl]===42)&&b[hl+r*rl+1]!==0x1a)r++;real=r}
   const m=memoBuf?new Uint8Array(memoBuf):null,mv=memoBuf?new DataView(memoBuf):null;
+  /* the file stops in the middle of a row: that row is not in the table, but say so and show what is left of it */
+  const lo=hl+real*rl;let hi=b.length;while(hi>lo&&b[hi-1]===0x1a)hi--;const cutRow=hi-lo>8&&hi-lo<rl-1&&(b[lo]===32||b[lo]===42)&&(head>real||head===0||FIXED.has(buf));
+  const ZT=C.filter(f=>'CNFDL'.includes(f.type)&&!(fox&&f.flag&4));
   let mode=null,bs=512;const need=C.some(f=>'MGPBOW'.includes(f.type)&&!(fox&&f.type==='B')&&f.type!=='O');
   if(m){if([0x30,0x31,0x32,0xf5,0xfb].includes(ver)){mode='fpt';bs=mv.getUint16(6)||512}else if(ver===0x83||ver===3){mode='dbt3'}else{mode='dbt4';bs=mv.getUint16(20,true)||mv.getUint16(4,true)||512;if(bs%64)bs=512}}
   const T={kind:'dbf',name:name||'table',ver,version:VER[ver]||'dBase',head,real,need,memo:!!m,layout,enc:null,ld:LD[step===16?0:b[29]]||null,cols:C.map(f=>({type:f.type,len:f.len,dec:f.dec})),bytes:b.length};
@@ -128,6 +131,9 @@ function dbf0(buf,memoBuf,name){
   T.nonText=()=>{};
   T.names=()=>C.map(f=>dec(f.nb,0,f.nb.length,T.enc)||'field');
   T.row=(i,st)=>{const o=hl+i*rl;const r=C.map(f=>cell(f,o,st));r.del=b[o]===0x2a;return r};
+  /* zero bytes inside text and number columns: some programs fill with them, so checker() only calls it damage when very few rows have them */
+  T.zero=i=>{const o=hl+i*rl;for(let q=0;q<ZT.length;q++){const f=ZT[q],a=o+f.off,z=Math.min(a+f.len,b.length);for(let k=a;k<z;k++)if(b[k]===0)return C.indexOf(f)}return-1};
+  if(cutRow)T.half=()=>C.filter(f=>lo+f.off+f.len<=hi||f.type==='C'&&lo+f.off<hi).map(f=>'CNFDL'.includes(f.type)?cell(lo+f.off+f.len<=hi?f:{...f,len:hi-lo-f.off},lo,null):'').filter(x=>x);
   settle(T);T.count=real;checker(T,C,i=>b[hl+i*rl]===0x2a,(f,i,st)=>cell(f,hl+i*rl,st));
   return T}
 /* Paradox .DB tables, memo text in the .MB file beside them */
@@ -190,9 +196,11 @@ function px(buf,memoBuf,name){
 function settle(T){const rows=T.sample();T.guess=guess(rows);T.samples=rows;T.ascii=!rows.length;let best=T.guess[0].enc;const L=T.ld;
   if(L&&!T.ascii){const g=T.guess.find(x=>x.enc===L);if(g&&g.r>T.guess[0].r-.18&&g.bad<=T.guess[0].bad+1)best=L;else if(!g&&T.guess[0].r<.5)best=L}
   T.enc=T.best=best;T.setEnc=e=>{T.enc=e}}
-function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc;let t=Date.now();
-  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
+function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc,Z=[];let t=Date.now();
+  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;if(T.zero&&Z.length<=T.real*.02+1){const j=T.zero(i);if(j>=0)Z.push([i+1,j])}for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
     if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/T.real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
+  if(Z.length&&T.real>=8&&Z.length<=Math.max(1,T.real*.02)){c.zero=Z.length;for(const[i,j]of Z)if(c.ex.length<5000)c.ex.push([i,N[j],'zero',get(C[j],i-1,null)])}
+  if(T.half){c.half=1;c.ex.push([T.real+1,'','half',T.half().join(', ')])}
   return Object.assign(c,st)}}
 /* a whole folder comes from one old program, so its tables share one alphabet: guess from all the text together, and let a table keep its own only when the shared one clearly does not fit */
 function pool(Ts){Ts=Ts.filter(T=>T.kind!=='access'&&!T.ascii&&T.samples);if(Ts.length<2)return null;const s=[],ld={},mid=Ts.map(T=>T.samples.length).sort((a,b)=>a-b)[Ts.length>>1],cap=Math.max(8,mid*4);for(let i=0;i<cap&&s.length<500;i++)for(const T of Ts)if(T.samples[i])s.push(T.samples[i]);for(const T of Ts)if(T.ld)ld[T.ld]=(ld[T.ld]||0)+1;
