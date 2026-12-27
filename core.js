@@ -103,9 +103,9 @@ function dbf0(buf,memoBuf,name){
   if(m){if([0x30,0x31,0x32,0xf5,0xfb].includes(ver)){mode='fpt';bs=mv.getUint16(6)||512}else if(ver===0x83||ver===3){mode='dbt3'}else{mode='dbt4';bs=mv.getUint16(20,true)||mv.getUint16(4,true)||512;if(bs%64)bs=512}}
   const T={kind:'dbf',name:name||'table',ver,version:VER[ver]||'dBase',head,real,need,memo:!!m,layout,enc:null,ld:LD[step===16?0:b[29]]||null,cols:C.map(f=>({type:f.type,len:f.len,dec:f.dec})),bytes:b.length};
   function memo(n,st,bin){if(!m||!n)return'';const at=n*bs;if(at>=m.length){if(st)st.memo++;return''}
-    if(mode==='fpt'){const t=mv.getUint32(at),l=mv.getUint32(at+4);const z=at+8+l;if(z>m.length||l>5e7){if(st)st.memo++;return''}return bin||t===0?`<binary ${l} bytes>`:dec(m,at+8,z,T.enc,st)}
-    if(mode==='dbt4'){if(mv.getUint32(at)===0x0008ffff||m[at]===255&&m[at+1]===255){const l=mv.getUint32(at+4,true);const z=at+l;if(z>m.length||l<8){if(st)st.memo++;return''}return bin?`<binary ${l-8} bytes>`:dec(m,at+8,z,T.enc,st)}}
-    let z=at;while(z<m.length&&m[z]!==0x1a)z++;return dec(m,at,z,T.enc,st)}
+    if(mode==='fpt'){const t=mv.getUint32(at),l=mv.getUint32(at+4);const z=at+8+l;if(z>m.length||l>5e7){if(st)st.memo++;return''}if(t===0&&l===0||t!==0&&!bin)hole(m,at+(l?8:0),l?z:at+8,st);return bin||t===0?`<binary ${l} bytes>`:dec(m,at+8,z,T.enc,st)}
+    if(mode==='dbt4'){if(mv.getUint32(at)===0x0008ffff||m[at]===255&&m[at+1]===255){const l=mv.getUint32(at+4,true);const z=at+l;if(z>m.length||l<8){if(st)st.memo++;return''}if(!bin)hole(m,at+8,z,st);return bin?`<binary ${l-8} bytes>`:dec(m,at+8,z,T.enc,st)}}
+    let z=at;while(z<m.length&&m[z]!==0x1a)z++;hole(m,at,z,st);return dec(m,at,z,T.enc,st)}
   function cell(f,o,st){const a=o+f.off,z=Math.min(a+f.len,b.length);
     if(nullField&&f.nbit!==undefined){const nb=b[o+nullField.off+(f.nbit>>3)];if(nb>>(f.nbit&7)&1)return''}
     switch(f.type){
@@ -123,9 +123,9 @@ function dbf0(buf,memoBuf,name){
     case'T':case'@':{let j,ms;if(f.type==='@'){const h=new Uint8Array(8);for(let k=0;k<8;k++)h[k]=b[a+k];if(h.every(x=>!x))return'';if(h[0]&128)h[0]^=128;const t=new DataView(h.buffer).getFloat64(0)-86400000;const day=Math.floor(t/86400000);j=day+1721425;ms=t-day*86400000}else{j=v.getInt32(a,true);ms=v.getInt32(a+4,true)}if(!j||j<1721425||j>5373484){if(j&&j!==0x20202020&&st)st.date++;return''}const[y,mo,d]=jd(j);const s=Math.round(ms/1000);return`${String(y).padStart(4,'0')}-${p2(mo)}-${p2(d)} ${p2(Math.floor(s/3600))}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`}
     }return dec(b,a,z,T.enc,st)}
   /* text samples that hold non-English bytes */
-  T.sample=(max=300)=>{const out=[],seen=new Set();const cf=C.filter(f=>f.type==='C'||f.type==='V');const stepr=Math.max(1,Math.floor(real/3000));
+  T.sample=(max=300,any)=>{const out=[],seen=new Set();const cf=C.filter(f=>f.type==='C'||f.type==='V');const stepr=Math.max(1,Math.floor(real/3000));
     const push=(x)=>{let z=x.length;while(z&&(x[z-1]===32||x[z-1]===0))z--;if(!z)return;let hi=0;for(let k=0;k<z;k++)if(x[k]>127)hi++;if(!hi)return;const key=x.subarray(0,z).join();if(seen.has(key))return;seen.add(key);out.push(x.slice(0,z))};
-    for(let i=0;i<real&&out.length<max;i+=stepr)for(const f of cf){const a=hl+i*rl+f.off;push(b.subarray(a,Math.min(a+f.len,b.length)))}
+    for(let i=0;i<real&&out.length<max;i+=stepr)if(any||T.junk(i)<0)for(const f of cf){const a=hl+i*rl+f.off;push(b.subarray(a,Math.min(a+f.len,b.length)))}
     if(out.length<20&&m){const mf=C.filter(f=>f.type==='M');for(let i=0;i<real&&out.length<max;i+=stepr)for(const f of mf){const a=hl+i*rl+f.off;let n;if(f.len===4)n=v.getUint32(a,true);else n=parseInt(String.fromCharCode(...b.subarray(a,a+f.len)))||0;if(!n)continue;const at=n*bs+(mode==='dbt3'?0:8);if(at<m.length){const lim=mode==='dbt3'?at+120:Math.min(at+120,mode==='fpt'?at+mv.getUint32(at-4):at-8+mv.getUint32(at-4,true));let z=at;while(z<m.length&&z<lim&&m[z]!==0x1a&&m[z]!==0)z++;push(m.subarray(at,z))}}}
     return out};
   T.nonText=()=>{};
@@ -134,6 +134,9 @@ function dbf0(buf,memoBuf,name){
   /* zero bytes inside text and number columns: some programs fill with them, so checker() only calls it damage when very few rows have them */
   T.zero=i=>{const o=hl+i*rl;for(let q=0;q<ZT.length;q++){const f=ZT[q],a=o+f.off,z=Math.min(a+f.len,b.length);for(let k=a;k<z;k++)if(b[k]===0)return C.indexOf(f)}return-1};
   if(cutRow)T.half=()=>C.filter(f=>lo+f.off+f.len<=hi||f.type==='C'&&lo+f.off<hi).map(f=>'CNFDL'.includes(f.type)?cell(lo+f.off+f.len<=hi?f:{...f,len:hi-lo-f.off},lo,null):'').filter(x=>x);
+  T.sized=mode!=='dbt3';T.wiped=()=>wiped(b,i=>hl+i*rl,real,rl,C);
+  /* a row starts with a space or a star; anything else, or several control codes in its texts, was put there by something that is not a database program */
+  const TX=C.filter(f=>f.type==='C');T.junk=i=>{const o=hl+i*rl;if(b[o]&&b[o]!==0x20&&b[o]!==0x2a)return 0;let c=0;for(const f of TX)for(let k=o+f.off;k<o+f.off+f.len;k++)if(ctl(b[k])&&++c>2)return C.indexOf(f);return-1};
   settle(T);T.count=real;checker(T,C,i=>b[hl+i*rl]===0x2a,(f,i,st)=>cell(f,hl+i*rl,st));
   return T}
 /* Paradox .DB tables, memo text in the .MB file beside them */
@@ -154,10 +157,14 @@ function px(buf,memoBuf,name){
   let at=q0;N.forEach(x=>at+=x.length+1);at+=2*n;let sort='';while(at<hl&&b[at]&&sort.length<20)sort+=String.fromCharCode(b[at++]);
   /* follow the chain of blocks */
   const R=[],nb=Math.floor((b.length-hl+bl-1)/bl),seen=new Set();let k=v.getUint16(0x0e,true),broken=false;
-  const take=k=>{const o=hl+(k-1)*bl;if(o+6>b.length)return 0;const a=v.getInt16(o+4,true);if(a>=0)for(let r=0;r<=a/rl;r++){const x=o+6+r*rl;if(x+rl<=b.length&&6+(r+1)*rl<=bl)R.push(x);else broken=true}return v.getUint16(o,true)};
+  const per=Math.floor((bl-6)/rl),sick=[],none=(o,n)=>{for(let i=0;i<n;i++)if(b[o+i])return false;return true};
+  const take=k=>{const o=hl+(k-1)*bl;if(o+6>b.length)return 0;const a=v.getInt16(o+4,true);
+    /* the six bytes in front of a block are wiped or nonsense: keep its place, look at the rows themselves later */
+    if(a%rl||a/rl>=per||a< -rl){sick.push([o,R.length,0]);return 0}if(none(o,6)&&per>1)sick.push([o,R.length+1,1]);if(a>=0)for(let r=0;r<=a/rl;r++){const x=o+6+r*rl;if(x+rl<=b.length&&6+(r+1)*rl<=bl)R.push(x);else broken=true}return v.getUint16(o,true)};
   while(k&&k<=nb&&!seen.has(k)){seen.add(k);k=take(k)}
   if(R.length<head){const free=new Set();let f=four?v.getUint16(0x4d,true):0;while(f&&f<=nb&&!free.has(f)){free.add(f);f=v.getUint16(hl+(f-1)*bl,true)}
     for(let i=1;i<=nb&&R.length<head;i++)if(!seen.has(i)&&!free.has(i))take(i)}
+  for(const[o,at,from]of sick.reverse()){let z=Math.min(per,Math.floor((b.length-o-6)/rl));while(z>from&&none(o+6+(z-1)*rl,rl))z--;const more=[];for(let r=from;r<z&&R.length+more.length<head;r++)more.push(o+6+r*rl);R.splice(at,0,...more)}
   const m=memoBuf?new Uint8Array(memoBuf):null,mv=memoBuf?new DataView(memoBuf):null,BL=[12,13,14,15,16];
   const cp=four?v.getUint16(0x6a,true):0,win=/ANSI|WIN|^DB.*[UW]S0$|^[A-Z]{2,4}ANSI/i.test(sort);
   let need=false;outer:for(const x of R)for(const f of F)if(BL.includes(f.t)){const e=x+f.off+f.len-10;if(v.getUint32(e+4,true)>f.len-10){need=true;break outer}}
@@ -183,23 +190,44 @@ function px(buf,memoBuf,name){
     case 21:{h=be(a,8);if(!h)return'';const t=Math.round(dbl(h)/1000),d=Math.floor(t/86400),s=t-d*86400,y=day(d,st);return y&&`${y} ${p2(Math.floor(s/3600))}:${p2(Math.floor(s/60)%60)}:${p2(s%60)}`}
     case 23:{h=be(a,17);if(!h)return'';const g=!(h[0]&128);let s='';for(let i=1;i<17;i++){const y=g?h[i]^255:h[i];if((y>>4)>9||(y&15)>9){if(st)st.num++;return''}s+=(y>>4)+''+(y&15)}const c=f.dec;s=s.slice(0,32-c).replace(/^0+(?=\d)/,'')+(c?'.'+s.slice(32-c):'');return(g&&/[1-9]/.test(s)?'-':'')+s}
     case 24:{h=be(a,f.len);return h?[...h].map(x=>x.toString(16).padStart(2,'0')).join(''):''}
-    case 12:case 14:{const r=blob(f,x,st);if(!r)return'';if(f.t===14&&!r[3]){let z=r[1]+r[2],o=r[1];const w=r[0];return dec(w,o,z,T.enc,st)}return dec(r[0],r[1],r[1]+r[2],T.enc,st)+(r[3]?'…':'')}
+    case 12:case 14:{const r=blob(f,x,st);if(!r)return'';if(f.t===12&&!r[3])hole(r[0],r[1],r[1]+r[2],st);if(f.t===14&&!r[3]){let z=r[1]+r[2],o=r[1];const w=r[0];return dec(w,o,z,T.enc,st)}return dec(r[0],r[1],r[1]+r[2],T.enc,st)+(r[3]?'…':'')}
     default:{const l=v.getUint32(a+f.len-6,true);return l?`<binary ${l} bytes>`:''}}}
-  T.sample=(max=300)=>{const o=[],sn=new Set(),stepr=Math.max(1,Math.floor(R.length/3000));const push=x=>{let z=x.length;while(z&&(x[z-1]===32||x[z-1]===0))z--;let hi=0;for(let k=0;k<z;k++)if(x[k]>127)hi++;if(!hi)return;const y=x.slice(0,z),key=y.join();if(sn.has(key))return;sn.add(key);o.push(y)};
-    for(let i=0;i<R.length&&o.length<max;i+=stepr)for(const f of F)if(f.t===1){let a=R[i]+f.off,z=a;while(z<a+f.len&&b[z])z++;push(b.subarray(a,z))}
+  T.sample=(max=300,any)=>{const o=[],sn=new Set(),stepr=Math.max(1,Math.floor(R.length/3000));const push=x=>{let z=x.length;while(z&&(x[z-1]===32||x[z-1]===0))z--;let hi=0;for(let k=0;k<z;k++)if(x[k]>127)hi++;if(!hi)return;const y=x.slice(0,z),key=y.join();if(sn.has(key))return;sn.add(key);o.push(y)};
+    for(let i=0;i<R.length&&o.length<max;i+=stepr)if(any||T.junk(i)<0)for(const f of F)if(f.t===1){let a=R[i]+f.off,z=a;while(z<a+f.len&&b[z])z++;push(b.subarray(a,z))}
     if(o.length<20)for(let i=0;i<R.length&&o.length<max;i+=stepr)for(const f of F)if(f.t===12){const r=blob(f,R[i]);if(r)push(r[0].subarray(r[1],r[1]+Math.min(r[2],120)))}
     if(!o.length)N.forEach(x=>push(x));return o};
   T.nonText=()=>{};T.names=()=>F.map(f=>dec(f.nb,0,f.nb.length,T.enc)||'field');
   T.row=(i,st)=>{const r=F.map(f=>cell(f,R[i],st));r.del=false;return r};
+  T.sized=true;T.wiped=()=>wiped(b,i=>R[i],R.length,rl,F);
+  /* a counter column fills itself, it is never empty */
+  const auto=F.filter(f=>f.t===22);T.zero=i=>{for(const f of auto)if(none(R[i]+f.off,f.len))return F.indexOf(f);return-1};
+  /* bytes no Paradox ever writes there: letters again after a gap of zeros, control codes, numbers beyond all sense */
+  const tl=F.reduce((a,f)=>a+(f.t===1?f.len:0),0),lim=tl>40?2:tl>16?1:0;T.junk=i=>{const x=R[i];let c=0;for(let j=0;j<n;j++){const f=F[j],a=x+f.off;if(f.t===1){let k=a,z=a+f.len,q=0;for(;k<z;k++)if(!b[k])q++;else{if(q>2)return j;q=0;if(ctl(b[k])&&++c>lim)return j}}
+      else if(f.t===4||f.t===22){if(!b[a]&&(b[a+1]||b[a+2]||b[a+3]))return j}
+      else if(f.t===5||f.t===6){const h=be(a,8);if(h){const d=Math.abs(dbl(h));if(d>1e200||d&&d<1e-200)return j}}
+      else if(f.t===9){if(b[a]&&b[a]!==128&&b[a]!==129)return j}}return-1};
   settle(T);T.count=R.length;checker(T,F,i=>false,(f,i,st)=>cell(f,R[i],st));return T}
+/* a note with zero bytes in it lost those letters. Some programs do put zeros in their notes: checker() drops this when many notes have them */
+function hole(m,a,z,st){if(!st)return;st.notes=(st.notes||0)+1;for(let k=a;k<z;k++)if(!m[k]){st.hole++;return}}
+/* control codes no text needs; 20 and 21 are the paragraph signs of the DOS alphabet */
+const ctl=x=>x&&x<32&&(x<9||x>13)&&x!==20&&x!==21;
+/* pieces of 512 bytes, the unit a disk loses, that hold only zeros. An empty column is zeros too, so a piece only counts when the columns under it are hardly ever empty in the other rows */
+function wiped(b,at,n,rl,F){const out=new Map(),S=512,Z=new Map();if(n<8)return out;let id=0,was=-2;for(let s=0;s*S<b.length;s++){let k=s*S;const z=Math.min(k+S,b.length);while(k<z&&!b[k])k++;if(k<z)continue;if(was!==s-1)id++;was=s;Z.set(s,id)}if(!Z.size)return out;
+  const hit=[],free=[];for(let i=0;i<n;i++){const x=at(i);let q=0;for(let s=Math.floor(x/S);s<=Math.floor((x+rl-1)/S);s++)if(Z.has(s)){q=1;break}if(q)hit.push(i);else free.push(i)}if(!hit.length||free.length<4)return out;
+  const step=Math.max(1,Math.floor(free.length/4000)),C=F.map(()=>0);let m=0;for(let q=0;q<free.length;q+=step){m++;const x=at(free[q]);F.forEach((f,j)=>{for(let k=x+f.off;k<x+f.off+f.len;k++)if(b[k])return;C[j]++})}
+  const rate=C.map(c=>Math.log((c+1)/(m+2))),E={},rows=[];for(const i of hit){const x=at(i);let low=0,first=-1,r=0;F.forEach((f,j)=>{const a=x+f.off,e=a+f.len;let all=true,some=false;for(let s=Math.floor(a/S);s<=Math.floor((e-1)/S);s++)if(Z.has(s)){some=true;r=Z.get(s)}else all=false;if(some&&(first<0||all&&rate[j]<low))first=j;if(all&&rate[j]<low)low=rate[j]});if(first>=0){E[r]=(E[r]||0)+low;rows.push([i,first,r])}}
+  for(const[i,j,r]of rows)if(E[r]<-9)out.set(i,j);return out}
 /* choose the character set, shared by both readers */
-function settle(T){const rows=T.sample();T.guess=guess(rows);T.samples=rows;T.ascii=!rows.length;let best=T.guess[0].enc;const L=T.ld;
+function settle(T){let rows=T.sample();if(!rows.length)rows=T.sample(300,1);/* text with control codes in it was overwritten: it must not decide the alphabet */const fine=rows.filter(x=>!x.some(ctl));if(fine.length)rows=fine;T.guess=guess(rows);T.samples=rows;T.ascii=!rows.length;let best=T.guess[0].enc;const L=T.ld;
   if(L&&!T.ascii){const g=T.guess.find(x=>x.enc===L);if(g&&g.r>T.guess[0].r-.18&&g.bad<=T.guess[0].bad+1)best=L;else if(!g&&T.guess[0].r<.5)best=L}
   T.enc=T.best=best;T.setEnc=e=>{T.enc=e}}
-function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc,Z=[];let t=Date.now();
-  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;if(T.zero&&Z.length<=T.real*.02+1){const j=T.zero(i);if(j>=0)Z.push([i+1,j])}for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
+function checker(T,C,isDel,get){T.check=async tick=>{const keys=['bad','cut','own','over','num','date','memo','nomemo','hole'],st=Object.fromEntries(keys.map(k=>[k,0])),c={live:0,del:0,ex:[]},N=T.names(),enc=T.enc,Z=[],J=[],W=T.wiped?T.wiped():new Map();let t=Date.now();
+  for(let i=0;i<T.real;i++){if(isDel(i))c.del++;else c.live++;if(T.junk&&J.length<=T.real*.05+1&&!W.has(i)){const j=T.junk(i);if(j>=0)J.push([i+1,j])}if(T.zero&&Z.length<=T.real*.02+1&&!W.has(i)){const j=T.zero(i);if(j>=0)Z.push([i+1,j])}for(let j=0;j<C.length;j++){const was=keys.map(k=>st[k]);const s=get(C[j],i,st);if(c.ex.length<5000)keys.forEach((k,q)=>{if(st[k]!==was[q])c.ex.push([i+1,N[j],k,s])})}
     if((i&255)===0&&Date.now()-t>40){if(tick&&tick(i/T.real)===false)return null;await new Promise(r=>setTimeout(r));t=Date.now();if(T.enc!==enc)return null}}
   if(Z.length&&T.real>=8&&Z.length<=Math.max(1,T.real*.02)){c.zero=Z.length;for(const[i,j]of Z)if(c.ex.length<5000)c.ex.push([i,N[j],'zero',get(C[j],i-1,null)])}
+  const few=st.hole<=Math.max(1,(st.notes||0)*(T.sized?.6:.3));c.ex=c.ex.filter(x=>x[2]!=='hole'||few&&(x[2]='memo'));if(few)st.memo+=st.hole;delete st.hole;delete st.notes;
+  if(W.size){c.zero=(c.zero||0)+W.size;for(const[i,j]of W)if(c.ex.length<5000)c.ex.push([i+1,N[j],'zero',get(C[j],i,null)])}
+  if(J.length&&T.real>=8&&J.length<=Math.max(1,T.real*.05)){c.junk=J.length;for(const[i,j]of J)if(c.ex.length<5000)c.ex.push([i,N[j],'junk',get(C[j],i-1,null)])}
   if(T.half){c.half=1;c.ex.push([T.real+1,'','half',T.half().join(', ')])}
   return Object.assign(c,st)}}
 /* a whole folder comes from one old program, so its tables share one alphabet: guess from all the text together, and let a table keep its own only when the shared one clearly does not fit */
@@ -255,7 +283,7 @@ const sheetNames=Ts=>{const used=new Set();return Ts.map(T=>{let nm=(T.name.repl
 const fileNames=(Ts,e)=>{const used=new Set(['list'+e]);return Ts.map(T=>{const s=safe(T.name);let n=s+e,k=2;while(used.has(n.toLowerCase()))n=s+' '+k+++e;used.add(n.toLowerCase());return n})};
 /* one line per table: where it came from, how many rows were saved, and every problem that was found */
 async function survey(Ts,as,keep,tick){const out=[];let done=0;const tot=Ts.reduce((a,t)=>a+t.count,0)||1;for(let i=0;i<Ts.length;i++){const T=Ts[i];const c=T.res&&T.res.enc===T.enc?T.res:await T.check(p=>{tick&&tick((done+p*T.count)/tot)});if(c){c.enc=T.enc;T.res=c}done+=T.count;if(tick&&(i&7)===0){tick(done/tot);await new Promise(r=>setTimeout(r))}
-    const z=k=>c?c[k]||0:'?',access=T.kind==='access';out.push([T.name,as[i],T.dir||'',T.file||'',T.version,keep?T.count:c?T.count-(c.del||0):'?',z('del'),access?0:Math.max(0,T.real-T.head),access?z('gone'):Math.max(0,T.head-T.real),T.ascii?'':T.enc,c?z('bad')+z('cell'):'?',z('cut'),z('own'),z('over'),z('num'),z('date'),z('memo'),z('nomemo')])}return out}
+    const z=k=>c?c[k]||0:'?',access=T.kind==='access';out.push([T.name,as[i],T.dir||'',T.file||'',T.version,keep?T.count:c?T.count-(c.del||0):'?',z('del'),access?0:Math.max(0,T.real-T.head),access?z('gone'):Math.max(0,T.head-T.real),T.ascii?'':T.enc,c?z('bad')+z('cell'):'?',z('cut'),z('own'),z('over'),z('num'),z('date'),z('memo'),z('nomemo'),c?z('zero')+z('junk')+z('half'):'?'])}return out}
 const listTable=(name,head,rows)=>({kind:'list',name,count:rows.length,cols:head.map((_,j)=>({type:rows.every(r=>typeof r[j]==='number')?'N':'C',len:j<2?26:16})),names:()=>head,row:i=>rows[i].map(v=>typeof v==='string'&&/^[=+@\t\r-]/.test(v)?"'"+v:String(v))});
 async function csvs(Ts,keep,head,tick){const as=fileNames(Ts,'.csv'),rows=await survey(Ts,as,keep,p=>tick&&tick(p*.4)),files=[];let k=0;for(const T of Ts){const r=await csv(T,keep,p=>tick&&tick(.4+.5*(k+p)/Ts.length));rows[k][5]=r.rows;files.push({name:as[k++],data:[r.blob]})}
   const l=await csv(listTable('list',head,rows),false);files.unshift({name:'list.csv',data:[l.blob]});return{blob:await zip(files),rows:rows.reduce((a,x)=>a+x[5],0),list:rows}}
@@ -303,7 +331,11 @@ function access(R,name){const t=R.getTable(name),C=t.getColumns(),G=R.raw?old97(
   /* 0.15 kept in 4 bytes reads as 0.15000000596: write the shortest number that is the same 4 bytes */
   const f4=v=>{for(let p=1;p<=9;p++){const q=Number(v.toPrecision(p));if(Math.fround(q)===v)return String(q)}return String(v)};
   /* one broken cell must not cost the whole table: read strictly first, then again skipping only what is broken */
-  const badD=new WeakSet(),lost={cell:0,gone:0},load=()=>{if(D)return D;try{D=t.getData()}catch(e){const a=[MDB.lost,MDB.rows,MDB.pages];try{D=t.getData({ignoreCorruptValues:true})}catch(e2){D=[];MDB.pages++}lost.cell=MDB.lost-a[0];lost.gone=MDB.pages>a[2]?Math.max(MDB.rows-a[1],t.rowCount-D.length,1):MDB.rows-a[1]}return D};
-  const T={kind:'access',get name(){return tx(name)},version:'Access',head:t.rowCount,cols:C.map(c=>({type:ty[c.type]||'C',len:Math.min(c.size||20,60),dec:0,raw:c.type})),ascii:G?G.ascii:true,get enc(){return G?G.enc:'utf-8'},get best(){return G.best},get guess(){return G.guess},get samples(){return G.samples},get count(){return load().length},get real(){return load().length},rowCount:t.rowCount,names:()=>C.map(c=>tx(c.name)),row:i=>{const r=load()[i];const a=C.map(c=>c.type==='float'&&typeof r[c.name]==='number'?f4(r[c.name]):val(r[c.name]));a.del=false;return a},setEnc(e){G&&G.setEnc(e)},check:async()=>({live:load().length,cell:lost.cell,gone:lost.gone,del:0,bad:0,cut:0,own:0,over:0,num:0,date:0,memo:0,nomemo:0,ex:[]})};if(G&&!G.ascii){checker(T,C,()=>false,(c,i,st)=>{const x=load()[i][c.name];return typeof x==='string'?tx(x,st):''});const ck=T.check;T.check=async p=>{const r=await ck(p);return r&&Object.assign(r,{cell:lost.cell,gone:lost.gone})}}return T}
+  const badD=new WeakSet(),lost={cell:0,gone:0,worn:[]},load=()=>{if(D)return D;MDB.worn=[];try{D=t.getData()}catch(e){MDB.worn=[];const a=[MDB.lost,MDB.rows,MDB.pages];try{D=t.getData({ignoreCorruptValues:true})}catch(e2){D=[];MDB.pages++}lost.cell=MDB.lost-a[0];lost.gone=MDB.pages>a[2]?Math.max(MDB.rows-a[1],t.rowCount-D.length,1):MDB.rows-a[1]}
+    /* long empty stretches are normal in some wide tables: then nearly every row has one */
+    const w=MDB.worn||[];MDB.worn=null;if(w.some(x=>x[1])||w.length<=Math.max(1,D.length*.02))lost.worn=w.map(x=>x[0]);return D};
+  const wear=r=>{if(!r)return r;const N=T.names(),ws=new Set(lost.worn),X=C.map((c,j)=>c.type==='text'||c.type==='memo'?[c.name,j]:0).filter(x=>x),H=[];load().forEach((q,i)=>{if(!ws.has(i))for(const[k,j]of X)if(typeof q[k]==='string'&&q[k].includes('\0')){H.push([i+1,N[j],'memo',''])}});
+    if(lost.worn.length){r.zero=lost.worn.length;for(const i of lost.worn)if(r.ex.length<5000)r.ex.push([i+1,N[0],'zero',''])}if(H.length&&H.length<=Math.max(1,D.length*.05)){r.memo+=H.length;r.ex.push(...H.slice(0,5000))}return r};
+  const T={kind:'access',get name(){return tx(name)},version:'Access',head:t.rowCount,cols:C.map(c=>({type:ty[c.type]||'C',len:Math.min(c.size||20,60),dec:0,raw:c.type})),ascii:G?G.ascii:true,get enc(){return G?G.enc:'utf-8'},get best(){return G.best},get guess(){return G.guess},get samples(){return G.samples},get count(){return load().length},get real(){return load().length},rowCount:t.rowCount,names:()=>C.map(c=>tx(c.name)),row:i=>{const r=load()[i];const a=C.map(c=>c.type==='float'&&typeof r[c.name]==='number'?f4(r[c.name]):val(r[c.name]));a.del=false;return a},setEnc(e){G&&G.setEnc(e)},check:async()=>({live:load().length,cell:lost.cell,gone:lost.gone,del:0,bad:0,cut:0,own:0,over:0,num:0,date:0,memo:0,nomemo:0,ex:[]})};if(!G||G.ascii){const ck=T.check;T.check=async()=>wear(await ck())}if(G&&!G.ascii){checker(T,C,()=>false,(c,i,st)=>{const x=load()[i][c.name];return typeof x==='string'?tx(x,st):''});const ck=T.check;T.check=async p=>{const r=await ck(p);return r&&wear(Object.assign(r,{cell:lost.cell,gone:lost.gone}))}}return T}
 return{csvs,book,dbf,px,isPx,pool,looks,unzip,csv,xlsx,zip,files,access,dec,guess,score,ENC,VER,LD,enc8,q}})();
 
