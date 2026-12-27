@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/old-files",
  "title": "Open old database files",
  "description": "Read dBase, FoxPro, Clipper, Paradox and Access tables, convert to CSV, fix garbled text. Offline.",
- "version": "1.0.7",
+ "version": "1.0.8",
  "websiteUrl": "https://binchang2026.github.io/open-old-files/",
  "repository": {
   "url": "https://github.com/binchang2026/open-old-files",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/open-old-files/releases/download/old-files-v1.0.7/old-files.mcpb",
-   "fileSha256": "9f2b3b4f5f4dc06124d9929728fbf277b2b37c7792dd9b8fd429d9fd239731a7",
+   "identifier": "https://github.com/binchang2026/open-old-files/releases/download/old-files-v1.0.8/old-files.mcpb",
+   "fileSha256": "7394b0fb3b87ba66ba98cc9933de2156f75fd5130687162c412a1a877cfa4326",
    "transport": {
     "type": "stdio"
    }
