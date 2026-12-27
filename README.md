@@ -21,6 +21,8 @@ Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox]
 
 ## For AI agents: DBF, Paradox and Access over MCP
 
+Claude Code: `/plugin install old-files --marketplace binchang2026/work-samples`
+
 [`agent/old-files.js`](agent/) lets an AI agent list the tables in old database files, read rows, convert them to CSV and fix garbled text. One Node file, no driver, nothing to install, no network. It runs as an MCP server or from the command line:
 
 ```

@@ -1,0 +1,22 @@
+{
+ "name": "old-files",
+ "displayName": "Open old database files",
+ "version": "1.0.3",
+ "description": "Read dBase, FoxPro, Clipper, Paradox and Access tables, convert to CSV, fix garbled text. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/open-old-files/"
+ },
+ "homepage": "https://binchang2026.github.io/open-old-files/",
+ "repository": "https://github.com/binchang2026/open-old-files",
+ "keywords": [
+  "dbf",
+  "dbase",
+  "foxpro",
+  "paradox",
+  "access",
+  "mdb",
+  "csv",
+  "encoding"
+ ]
+}

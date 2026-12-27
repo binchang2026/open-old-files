@@ -11,6 +11,12 @@ Open old database files from an AI agent. dBase, FoxPro, Clipper, Paradox and Ac
 
 ## Use it
 
+**Claude Code:** one line, then ask about the file in plain words:
+
+```
+/plugin install old-files --marketplace binchang2026/work-samples
+```
+
 **Claude Desktop:** download `old-files.mcpb` from the [releases page](https://github.com/binchang2026/open-old-files/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/old-files`.
 
 **Any other client:** get the file: `https://binchang2026.github.io/open-old-files/agent/old-files.js`

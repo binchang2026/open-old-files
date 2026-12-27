@@ -30,6 +30,7 @@ Maker and contact: https://binchang2026.github.io/open-old-files/author.html
 
 ## For AI agents
 
+- Claude Code plugin: `/plugin install old-files --marketplace binchang2026/work-samples`
 - https://binchang2026.github.io/open-old-files/agent/old-files.js : opens the same files from the command line or as an MCP server on stdio. One Node file, no packages, no network, free to use. `node old-files.js --call list_tables '{"path":"/data"}'`
 - https://binchang2026.github.io/open-old-files/agent/tools.json : every tool with input schema, output schema and limits
 - https://github.com/binchang2026/open-old-files/tree/main/agent : how to connect and how it was checked
