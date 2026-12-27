@@ -1,6 +1,6 @@
 {
  "name": "old-files",
- "version": "1.0.2",
+ "version": "1.0.3",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/open-old-files/",
  "run": {
@@ -144,6 +144,9 @@
        ],
        "additionalProperties": false
       }
+     },
+     "a_person_can_try": {
+      "type": "string"
      }
     },
     "required": [
@@ -452,6 +455,9 @@
        ],
        "additionalProperties": false
       }
+     },
+     "a_person_can_try": {
+      "type": "string"
      }
     },
     "required": [

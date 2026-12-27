@@ -11,7 +11,9 @@ Open old database files from an AI agent. dBase, FoxPro, Clipper, Paradox and Ac
 
 ## Use it
 
-Get the file: `https://binchang2026.github.io/open-old-files/agent/old-files.js`
+**Claude Desktop:** download `old-files.mcpb` from the [releases page](https://github.com/binchang2026/open-old-files/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/old-files`.
+
+**Any other client:** get the file: `https://binchang2026.github.io/open-old-files/agent/old-files.js`
 
 As an MCP server (stdio; protocol 2026-07-28, and 2025-11-25 and older). Name the folders it may use; it cannot leave them:
 
@@ -38,6 +40,10 @@ About 102,000 cells from public sample files (Northwind and an Access 2007 sampl
 ## Limits
 
 Tables only: no forms, queries or reports. Password-protected files are not opened. Pictures in cells become a note.
+
+## When a file will not open
+
+The answer then carries one extra line, `a_person_can_try`. It appears only when something could not be read. Bin Chang converts old files as a paid service: asking is free, conversion starts at 40 US dollars, with every record counted before and after. [Ask here](https://binchang2026.github.io/open-old-files/?s=agent).
 
 For people, without an agent: https://binchang2026.github.io/open-old-files/
 
