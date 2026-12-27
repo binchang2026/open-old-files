@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/open-old-files/releases/download/old-files-v1.0.3/old-files.mcpb",
-   "fileSha256": "2755beb509a3cad208bcae45017cb99cf02ebf211127bc7e09a783741c647e00",
+   "fileSha256": "586400078beb1b9589b1903787ed0454c92a56c79a770b484b84d72261157bca",
    "transport": {
     "type": "stdio"
    }
