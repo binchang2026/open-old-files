@@ -21,7 +21,7 @@ P:{order:[/^(sales |sale |purchase )?(order|so|quotation|invoice)( (no|nr|num|nu
  customer:[/(customer|client|partner|buyer) name/,/^(company|company name)$/,/customer|client|partner|buyer|sold to|\bcust\b/,/客戶名稱|公司名稱/,/客戶|公司/],
  date:[/order date|date order|quotation date/,/^date$|日期/,/\bdate\b(?!.*(ship|due|requir|deliver))/],
  product:[/(product|item|article|material) (name|description)/,/^(order lines? )?(product|item|article|sku|part|part no|description)$/,/product|item|sku|article|part no/,/品名|產品名稱|商品名稱/,/產品|商品|料號|貨號/],
- qty:[/qty|quantity/,/^(units|pcs|pieces)$/,/數量/],price:[/unit price|price unit|price each/,/price|\brate\b/,/單價|價格/],disc:[/disc/,/折扣/]},
+ qty:[/qty|quantity/,/^(units|pcs|pieces)$/,/數量/],price:[/unit price|price unit|price each/,/price|\brate\b/,/單價|價格/],disc:[/disc/,/折扣|折數|折讓/]},
 norm:h=>String(h).replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[_\/.\-#:()%]+/g,' ').replace(/\s+/g,' ').trim(),
 guess(H){const N=H.map(X.norm),used=new Set,M={};for(const f of['order','qty','price','disc','product','customer','date']){M[f]=-1;for(const p of X.P[f]){const i=N.findIndex((h,k)=>!used.has(k)&&h&&p.test(h));if(i>=0){M[f]=i;used.add(i);break}}}return M},
 /* a printed report is not a table: titles stand above the headings, headings come again, totals sit between the rows */
@@ -40,6 +40,8 @@ num(s,co){let t=String(s).trim();if(!t)return null;const neg=/^\(.*\)$/.test(t)|
 /* dates: day first or month first is read from the whole column */
 order(V){let d=0,m=0,x=0;for(const s of V){const k=String(s).trim().match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})\b/);if(!k)continue;x++;if(+k[1]>12)d++;if(+k[2]>12)m++}return{d,m,x,un:x>0&&!d&&!m,mix:d>0&&m>0}},
 date(s,df){s=String(s).trim();if(!s)return'';const ok=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCMonth()===m-1&&t.getUTCDate()===d&&y>1899&&y<2101?t.toISOString().slice(0,10):null};let k;
+  /* years of the Republic (Taiwan): 115/09/01, 1150901, 民國115年9月1日 */
+  if((k=s.match(/^(?:民國)?\s*(0?\d\d|1[0-3]\d)[\/.\-年]\s*(\d{1,2})[\/.\-月]\s*(\d{1,2})日?$/))&&(k[1].length===3||/[民年]/.test(s))||(k=s.match(/^(0\d\d|1[0-3]\d)(0[1-9]|1[0-2])([0-3]\d)$/)))return ok(+k[1]+1911,+k[2],+k[3]);
   if(k=s.match(/^(\d{4})[\/.\-年]?(\d{1,2})[\/.\-月]?(\d{1,2})(?=\D|$)/)){if(/^\d{8}/.test(s)||/^\d{4}\D/.test(s))return ok(+k[1],+k[2],+k[3])}
   if(/^\d{5}(\.\d+)?$/.test(s)&&+s>20000&&+s<80000)return new Date(Math.round((Math.floor(+s)-25569)*864e5)).toISOString().slice(0,10);
   if(k=s.match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})(?=\D|$)/)){const y=k[3].length===2?+k[3]+(+k[3]<70?2000:1900):+k[3];return df?ok(y,+k[2],+k[1]):ok(y,+k[1],+k[2])}
@@ -47,6 +49,13 @@ date(s,df){s=String(s).trim();if(!s)return'';const ok=(y,m,d)=>{const t=new Date
   return null},
 r2:n=>Math.sign(n)*Math.round((Math.abs(n)+1e-9)*100)/100,
 slug:s=>[...String(s).trim().toLowerCase()].map(c=>/[a-z0-9]/.test(c)?c:/[\s_\-\/.#]/.test(c)?'_':'u'+c.codePointAt(0).toString(16)).join(''),
+/* what a discount cell means: 0.1 off, 10 % off, "pay 0.9" (Taiwan: 9折), or money off the line. The line amount in the file decides; the heading only when there is none */
+disc(H,R,M,C,cq,cp,cd){const D=C.disc.map(s=>({v:X.num(s,cd),p:/%/.test(s),z:/折/.test(s)})),N=D.filter(d=>d.v&&!d.z).map(d=>Math.abs(d.v)).sort((a,b)=>a-b),mid=N[N.length>>1]||0,sm=N.length>0&&N.at(-1)<=1&&!D.some(d=>d.v&&d.p),hd=String(H[M.disc]||''),zh=/折/.test(hd)||D.some(d=>d.z);
+  let k=sm?100:N.length&&N[0]>=6&&N[0]<10&&N.at(-1)<=10&&!D.some(d=>d.p)?10:1;const pay=d=>d.z?d.v<=10?d.v*10:d.v:d.v*k,off={frac:(d,b)=>b*(1-d.v),pct:(d,b)=>b*(1-d.v/100),p100:(d,b)=>b*d.v,p10:(d,b)=>b*d.v/10,p1:(d,b)=>b*d.v/100,money:(d,b)=>b-d.v};
+  let md=D.some(d=>d.v&&d.z)?'pay':/amount|\bamt\b|value|[$€£]|金額|折讓/i.test(hd)&&!sm?'money':/折/.test(hd)&&(sm?mid>=.5:k===10||mid>=50)?'pay':sm?'frac':'pct';
+  const ai=H.findIndex((h,i)=>!X.F.some(f=>M[f]===i)&&/amount|line total|extended|^total$|^sub ?total$|金額|小計/.test(X.norm(h))&&!/disc|tax|vat|稅|折/.test(X.norm(h)));
+  if(ai>=0&&C.qty&&C.price&&!D.some(d=>d.z)){const A=R.map(r=>String(r[ai]??'')),ca=X.comma(A),hit={frac:0,pct:0,p100:0,p10:0,p1:0,money:0},now=md==='pay'?'p'+k:md;let n=0;D.forEach((d,i)=>{if(!d.v)return;const a=X.num(A[i],ca),b=X.num(C.qty[i],cq)*X.num(C.price[i],cp);if(!b||a===null||Number.isNaN(a))return;n++;for(const m in off)if(Math.abs(off[m](d,b)-a)<=Math.min(.51,Math.max(Math.abs(a),.01)*.5))hit[m]++});const t=Object.keys(hit).reduce((x,y)=>hit[y]>hit[x]||hit[y]===hit[x]&&y===now?y:x);if(n&&hit[t]>=Math.max(1,.6*n)){if(t[0]==='p'&&t!=='pct'){md='pay';k=+t.slice(1)}else md=t}}
+  return{D,md,sm,zh,pay}},
 /* rows -> orders */
 build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?String(r[M[f]]??'').trim():'',hn=H.map(X.norm),W={num:0,date:0,cust:[],dates:[],blank:0,nohead:0,neg:0,head:0,tot:0,dup:0,err:0,nop:0,same:[],sci:[],ways:[],can:[]};
   const si=H.findIndex((h,i)=>!mf.some(f=>M[f]===i)&&/status|\bstate\b|狀態|状态/.test(hn[i])),gone=r=>si>=0&&/^\W*(cancel|void\b|voided|作廢|作废|取消|已取消)/i.test(String(r[si]??''));
@@ -55,7 +64,7 @@ build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?
     if(!p&&!q){W.blank++;return false}for(const f of mf)if(X.ERR.test(ce(r,f)))W.err++;if(gone(r)&&k&&!W.can.includes(k))W.can.push(k);return!(o.can&&gone(r))});
   const col=f=>M[f]>=0?R.map(r=>String(r[M[f]]??'')):null,C={};for(const f of X.F)C[f]=col(f);const S=new Map,all=[];
   const cq=C.qty&&X.comma(C.qty),cp=C.price&&X.comma(C.price),cd=C.disc&&X.comma(C.disc),DO=C.date?X.order(C.date):{},df=o.df??(DO.d>0&&DO.d>=DO.m);
-  const dv=C.disc?C.disc.map(s=>({v:X.num(s,cd),p:/%/.test(s)})):[],nz=dv.filter(d=>d.v),frac=o.frac??(nz.length>0&&nz.every(d=>!d.p&&Math.abs(d.v)<=1));let ch=0,last=null,tot=0;
+  const DD=C.disc?X.disc(H,R,M,C,cq,cp,cd):null,dv=DD?DD.D:[],nz=dv.filter(d=>d.v);let md=DD?DD.md:'pct';if(o.pay)md='pay';else if(o.money&&DD)md='money';else if(o.pay===false&&md==='pay'||o.money===false&&md==='money')md=DD.sm?'frac':'pct';if(o.frac!==undefined&&(md==='frac'||md==='pct'))md=o.frac?'frac':'pct';const frac=md==='frac',r4=v=>Math.round(v*1e4+1e-7)/1e4;let ex=null,ch=0,last=null,tot=0;
   R.forEach((r,i)=>{const pr=C.product?C.product[i].trim():'',k=C.order[i].trim().replace(/\s+/g,' ');if(!k&&!last){W.nohead++;return}
     const cu=C.customer?C.customer[i].trim().replace(/\s+/g,' '):'',ds=C.date?C.date[i]:'';let d=X.date(ds,df);if(d===null){if(!X.ERR.test(ds.trim()))W.date++;d=ds.trim()}
     /* one number can stand for two orders: numbers start again each year, or two companies share a file. It is another order when customer and date both differ, or when it comes back much later */
@@ -66,7 +75,7 @@ build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?
       O.f.set(k,(O.f.get(k)||0)+1);if(/^\d(\.\d+)?E\+?\d+$/i.test(k)&&!W.sci.includes(k))W.sci.push(k)}
     /* the same block pasted or exported again: an equal row that comes back after other orders */
     if(O!==last){O.run++;O.now=new Map}last=O;const rk=r.map(c=>String(c).trim()).join('\u0001'),was=O.seen.get(rk)||0,now=(O.now.get(rk)||0)+1;O.now.set(rk,now);if(now<=was){W.dup++;if(!o.dup)return}else O.seen.set(rk,now);
-    const val=(f,co)=>{if(!C[f])return'';const s=C[f][i];const n=X.num(s,co);if(n===null)return'';if(Number.isNaN(n)){if(!X.ERR.test(s.trim()))W.num++;return s.trim()}return n};const q=val('qty',cq),p=val('price',cp);let x='';if(C.disc){const z=dv[i];if(z.v===null)x=0;else if(Number.isNaN(z.v)){W.num++;x=C.disc[i].trim()}else if(frac&&!z.p&&z.v){x=Math.round(z.v*1e6)/1e4;ch++}else x=z.v}
+    const val=(f,co)=>{if(!C[f])return'';const s=C[f][i];const n=X.num(s,co);if(n===null)return'';if(Number.isNaN(n)){if(!X.ERR.test(s.trim()))W.num++;return s.trim()}return n};const q=val('qty',cq),p=val('price',cp);let x='';if(C.disc){const z=dv[i];if(z.v===null)x=0;else if(Number.isNaN(z.v)){W.num++;x=C.disc[i].trim()}else if(frac&&!z.p&&z.v){x=Math.round(z.v*1e6)/1e4;ch++}else if(md==='pay'&&z.v){x=r4(100-DD.pay(z));ch++;if(x&&!ex)ex=[C.disc[i].trim(),x]}else if(md==='money'&&z.v){x=typeof q==='number'&&typeof p==='number'&&q*p?r4(z.v/(q*p)*100):0;ch++}else x=z.v}
     if(!pr)W.nop++;if(typeof q==='number'&&q<0)W.neg++;O.l.push({p:pr.replace(/\s+/g,' '),q,u:p,x});if(typeof q==='number'&&typeof p==='number')tot+=X.r2(q*p*(1-(typeof x==='number'?x:0)/100))});
   /* one order written two ways (so-7 and SO-7, 0012 and 12, 1001.0 and 1001): the form used most, then capitals, then the longer one without .0 */
   W.join=0;const up=t=>(t.match(/[A-Z]/g)||[]).length;for(const O of all)if(O.f.size>1){W.join++;O.k=[...O.f].sort((a,b)=>/\.0+$/.test(a[0])-/\.0+$/.test(b[0])||b[1]-a[1]||up(b[0])-up(a[0])||b[0].length-a[0].length)[0][0]}
@@ -76,12 +85,12 @@ build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?
   W.dp=[['price','u'],['qty','q'],['disc','x']].map(([f,k])=>{let d=2,v=0;for(const O of all)for(const l of O.l){const y=l[k];if(typeof y!=='number')continue;const m=(y.toFixed(6).replace(/0+$/,'').split('.')[1]||'').length;if(m>d){d=m;v=y}}return{f,d,v:+v.toFixed(6),r:Math.sign(v)*Math.round(Math.abs(v)*100+1e-7)/100}}).filter(z=>z.d>2);
   /* one order without a date or a customer, and Odoo takes none of the file (seen in a real Odoo) */
   W.nod=C.date?all.filter(O=>!O.d).map(O=>O.k):[];W.noc=C.customer?all.filter(O=>!O.c).map(O=>O.k):[];
-  const used=new Set(X.F.map(f=>M[f]).filter(i=>i>=0));return{O:all,W,tot:X.r2(tot),ch,frac,nz:nz.length,DO,df,one:!!o.one,can:!!o.can,dup:!!o.dup,rows:n0,left:H.filter((h,i)=>!used.has(i)&&String(h).trim()&&R.some(r=>String(r[i]??'').trim())),has:C}},
+  const used=new Set(X.F.map(f=>M[f]).filter(i=>i>=0));return{O:all,W,tot:X.r2(tot),ch,frac,pay:md==='pay',money:md==='money',ex,zd:!!DD&&DD.zh,mo:!!DD&&DD.md==='money',nz:nz.length,DO,df,one:!!o.one,can:!!o.can,dup:!!o.dup,rows:n0,left:H.filter((h,i)=>!used.has(i)&&String(h).trim()&&R.some(r=>String(r[i]??'').trim())),has:C}},
 /* what to tell the person, most serious first: [kind, words, switch, button] */
 notes(B,T,MAX,n){const W=B.W,li=[];
   const w=(c,t,k,b)=>{if(c)li.push(['w',t(c),k,b])};w(W.sci.length&&W.sci,T.sci);w(W.err,T.err);w(W.nod.length&&W.nod,T.nod);w(W.noc.length&&W.noc,T.noc);w(W.nohead,T.wh);w(W.same.length&&W.same,T.sm);w(W.cust.length&&W.cust,T.wc);w(W.dates.length&&W.dates,T.wd);w(W.dp.length&&W.dp,T.dp);w(W.nop,T.nop);if(W.can.length)li.push([B.can?'t':'w',(B.can?T.cout:T.can)(W.can),'can',B.can?T.cput:T.cbtn]);
   if(W.ways.length)li.push([B.one?'t':'w',(B.one?T.wone:T.ways)(W.ways),'one',B.one?T.keep:T.wbtn]);w(W.date,T.wdt);if(B.DO.mix)li.push(['w',T.mix]);w(W.num,T.wn);if(W.dup)li.push(['t',(B.dup?T.dkeep:T.dup)(W.dup),'dup',B.dup?T.donce:T.dbtn]);
-  if(B.DO.un)li.push(['t',B.df?T.dmy:T.mdy,'df',B.df?T.tom:T.tod]);if(B.nz)li.push(B.frac?['t',T.fr(B.ch),'frac',T.keep]:['t',T.pc,'frac',T.mul]);
+  if(B.DO.un)li.push(['t',B.df?T.dmy:T.mdy,'df',B.df?T.tom:T.tod]);if(B.nz&&B.pay){if(B.ex)li.push(['t',T.pay(...B.ex),'pay',T.nopay])}else if(B.nz&&B.money)li.push(['t',T.mon(B.ch),'money',T.nomon]);else if(B.nz&&B.mo)li.push(['t',T.pc,'money',T.yesm]);else if(B.nz){li.push(B.frac?['t',T.fr(B.ch),'frac',T.keep]:['t',T.pc,'frac',T.mul]);if(B.zd)li.push(['t',T.askp,'pay',T.yesp])}
   if(W.tot||W.head)li.push(['l',T.sk(W.tot,W.head)]);if(W.join)li.push(['l',T.join(W.join)]);if(W.neg)li.push(['l',T.neg(W.neg)]);if(B.left.length)li.push(['l',T.left(B.left)]);if(W.blank)li.push(['l',T.bl(W.blank)]);if(n>MAX)li.push(['l',T.big(X.parts(X.out(B).rows,MAX).length)]);if(li.length<3)li.push(['l',T.first]);
   return li},
 /* the shape Odoo wants: order fields only on the first line of each order */
