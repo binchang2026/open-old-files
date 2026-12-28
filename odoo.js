@@ -58,7 +58,10 @@ disc(H,R,M,C,cq,cp,cd){const D=C.disc.map(s=>({v:X.num(s,cd),p:/%/.test(s),z:/�
   return{D,md,sm,zh,pay}},
 /* rows -> orders */
 build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?String(r[M[f]]??'').trim():'',hn=H.map(X.norm),W={num:0,date:0,cust:[],dates:[],blank:0,nohead:0,neg:0,head:0,tot:0,dup:0,err:0,nop:0,same:[],sci:[],ways:[],can:[]};
-  const si=H.findIndex((h,i)=>!mf.some(f=>M[f]===i)&&/status|\bstate\b|狀態|状态/.test(hn[i])),gone=r=>si>=0&&/^\W*(cancel|void\b|voided|作廢|作废|取消|已取消)/i.test(String(r[si]??''));
+  const si=H.findIndex((h,i)=>!mf.some(f=>M[f]===i)&&/status|\bstate\b|狀態|状态/.test(hn[i])),/* same rule as agent-line/tools/common/gone.js (28 Dec): 'cancelled by buyer' is cancelled; 'cancellation requested' and 'not cancelled' are not */isGone=v=>{const s=String(v??'').trim();
+ if(/(^|[^a-z])(not|never|no|request(ed|s)?|pending|awaiting|await|fail(ed|ure|s)?|reject(ed|s)?|denied|declined|partial(ly)?|partly|un-?(void|cancell?ed)|reinstated|reopened)(?![a-z])[^,;(]*(cancel|void|delet|withdraw)|(cancel|void|delet|withdraw)[a-z]*[ _-]*(request|pending|fail|reject|denied|declined|awaiting|in progress|reversed|undone)/i.test(s))return false;
+ if(/(未|無|沒有?|不|非|待|申請|要求|請求|部分|部份|撤回|拒絕|駁回|恢復|解除)(已|被)?(取消|作廢|註銷|撤銷|刪除)|(取消|作廢|註銷|撤銷|刪除)(申請|要求|請求|處理|審核|確認|簽核|作業)*(中|失敗|被拒|被退|駁回|不通過|待審|申請|要求|請求)/.test(s))return false;
+ return/(^|[^a-z])(cancell?ed|voided|void|deleted|withdrawn)(?![a-z])|^cancel$/i.test(s)||/(^|[已經\s（(_-]|買家|賣家|客戶|客人|系統|自動|人工|付款|逾期|主動|訂單|發票|單據|失敗)(取消|作廢|註銷|撤銷|刪除)|不成立/.test(s)},gone=r=>si>=0&&isGone(String(r[si]??'').replace(/[废注销订单删买卖请户统审败驳]/g,c=>({废:'廢',注:'註',销:'銷',订:'訂',单:'單',删:'刪',买:'買',卖:'賣',请:'請',户:'戶',统:'統',审:'審',败:'敗',驳:'駁'})[c]));
   R=R.filter(r=>{if(mf.filter(f=>{const v=X.norm(ce(r,f));return v&&v===hn[M[f]]}).length>=Math.min(3,mf.length)){W.head++;return false}
     const k=ce(r,'order'),p=ce(r,'product'),q=ce(r,'qty');if(X.tot(k,1)||X.tot(p)||!p&&(r.some(c=>X.tot(String(c).trim(),1))||!k&&q&&!r.some(c=>/\p{L}/u.test(c)))){W.tot++;return false}
     if(!p&&!q){W.blank++;return false}for(const f of mf)if(X.ERR.test(ce(r,f)))W.err++;if(gone(r)&&k&&!W.can.includes(k))W.can.push(k);return!(o.can&&gone(r))});
