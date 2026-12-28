@@ -43,8 +43,10 @@ ways(V,co){const G=new Map;for(const v of V){if(!v)continue;const n=co?X.nm(v):v
   return[...G.values()].filter(g=>g.w.size>1&&g.z.size<2).map(g=>[...g.w].sort((a,b)=>b[1]-a[1]).map(x=>x[0]))},
 ERR:/^#(N\/A|REF!|VALUE!|NAME\?|DIV\/0!|NUM!|NULL!|SPILL!|CALC!|#{2,}$)/i,
 /* numbers: decide the decimal sign once for the whole column */
-comma(V){let c=0;for(const s of V){if(/\.\d+$/.test(s)&&!/,\d+$/.test(s)&&!/\.\d{3}$/.test(s))return false;if(/,\d{1,2}\D*$|,\d{4,}\D*$|^\D*0,\d+\D*$/.test(s))c=1}return !!c},
-num(s,co){let t=String(s).trim();if(!t)return null;const neg=/^\(.*\)$/.test(t)||/^\D*-/.test(t);if(/[a-z]{4,}/i.test(t))return NaN;t=t.replace(/[^\d.,eE+]/g,'').replace(/^[.,]+(?=\D|$)/,'');if(/^\d+(\.\d+)?[eE]/.test(t))return Number(s);t=co?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');if(!/^\d*\.?\d*$/.test(t)||!/\d/.test(t))return NaN;return(neg?-1:1)*Number(t)},
+comma(V){let c=0;for(const s of V){if(/\d\.\d{3}(\.\d{3}(?!\d)|,\d)/.test(s)){c=1;continue}if(/\.\d+$/.test(s)&&!/,\d+$/.test(s)&&!/\.\d{3}$/.test(s))return false;if(/,\d{1,2}\D*$|,\d{4,}\D*$|^\D*0,\d+\D*$/.test(s))c=1}return !!c},
+/* only 1.000 or 1,000 in a column: one, or a thousand? It follows the other column: 12,50 there makes 1.000 a thousand and 1,000 a one */
+open(V){let n=0;for(const s of V){const t=String(s).replace(/[^\d.,]/g,'').replace(/^[.,]+|[.,]+$/g,'');if(!/[.,]/.test(t))continue;if(!/^[1-9]\d{0,2}[.,]\d{3}$/.test(t))return false;n++}return n>0},
+num(s,co){let t=String(s).trim();if(!t)return null;const neg=/^\(.*\)$/.test(t)||/^\D*-/.test(t);if(/[a-z]{4,}/i.test(t))return NaN;if(/^[-+]?\d+(\.\d+)?e[-+]?\d+$/i.test(t))return Number(t);t=t.replace(/[^\d.,]/g,'').replace(/^[.,]+(?=\D|$)/,'').replace(/[.,]+$/,'');t=co?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');if(!/^\d*\.?\d*$/.test(t)||!/\d/.test(t))return NaN;return(neg?-1:1)*Number(t)},
 /* dates: day first or month first is read from the whole column */
 order(V){let d=0,m=0,x=0;for(const s of V){const k=String(s).trim().match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})\b/);if(!k)continue;x++;if(+k[1]>12)d++;if(+k[2]>12)m++}return{d,m,x,un:x>0&&!d&&!m,mix:d>0&&m>0}},
 date(s,df){s=String(s).trim();if(!s)return'';const ok=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCMonth()===m-1&&t.getUTCDate()===d&&y>1899&&y<2101?t.toISOString().slice(0,10):null};let k;
@@ -74,7 +76,7 @@ build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?
     const k=ce(r,'order'),p=ce(r,'product'),q=ce(r,'qty');if(X.tot(k,1)||X.tot(p)||!p&&(r.some(c=>X.tot(String(c).trim(),1))||!k&&q&&!r.some(c=>/\p{L}/u.test(c)))){W.tot++;return false}
     if(!p&&!q){W.blank++;return false}for(const f of mf)if(X.ERR.test(ce(r,f)))W.err++;if(gone(r)&&k&&!W.can.includes(k))W.can.push(k);return!(o.can&&gone(r))});
   const col=f=>M[f]>=0?R.map(r=>String(r[M[f]]??'')):null,C={};for(const f of X.F)C[f]=col(f);const S=new Map,all=[];
-  const cq=C.qty&&X.comma(C.qty),cp=C.price&&X.comma(C.price),cd=C.disc&&X.comma(C.disc),DO=C.date?X.order(C.date):{},df=o.df??(DO.d>0&&DO.d>=DO.m);
+  let cq=C.qty&&X.comma(C.qty),cp=C.price&&X.comma(C.price);if(cp&&!cq&&C.qty&&X.open(C.qty))cq=true;else if(cq&&!cp&&C.price&&X.open(C.price))cp=true;const cd=C.disc&&X.comma(C.disc),DO=C.date?X.order(C.date):{},df=o.df??(DO.d>0&&DO.d>=DO.m);
   const DD=C.disc?X.disc(H,R,M,C,cq,cp,cd):null,dv=DD?DD.D:[],nz=dv.filter(d=>d.v);let md=DD?DD.md:'pct';if(o.pay)md='pay';else if(o.money&&DD)md='money';else if(o.pay===false&&md==='pay'||o.money===false&&md==='money')md=DD.sm?'frac':'pct';if(o.frac!==undefined&&(md==='frac'||md==='pct'))md=o.frac?'frac':'pct';const frac=md==='frac',r4=v=>Math.round(v*1e4+1e-7)/1e4;let ex=null,ch=0,last=null,tot=0;
   R.forEach((r,i)=>{const pr=C.product?C.product[i].trim():'',k=C.order[i].trim().replace(/\s+/g,' ');if(!k&&!last){W.nohead++;return}
     const cu=C.customer?C.customer[i].trim().replace(/\s+/g,' '):'',ds=C.date?C.date[i]:'';let d=X.date(ds,df);if(d===null){if(!X.ERR.test(ds.trim()))W.date++;d=ds.trim()}
