@@ -98,7 +98,7 @@ async function take(f){if(!f)return;say('');closeAn();try{const ab=await f.array
 function draw(){document.body.classList.add('done');$('#mp').innerHTML=X.F.map(f=>`<label class="${M[f]<0&&(f==='order'||f==='product')?'need':''}"><span>${T.f[f]}</span><select data-f="${f}"><option value="-1">${T.none}</option>${H.map((h,i)=>`<option value="${i}"${M[f]===i?' selected':''}>${esc(h||'#'+(i+1))}</option>`).join('')}</select></label>`).join('');
   $('#mp').querySelectorAll('select').forEach(s=>s.onchange=()=>{M[s.dataset.f]=+s.value;opt={};draw();$(`[data-f=${s.dataset.f}]`).focus()});
   const ok=M.order>=0&&M.product>=0;$('#sv').disabled=!ok;if(!ok){$('#a').textContent=nf(R.length);$('#b').textContent='?';$('#ck').innerHTML=`<li class="w">${T.need}</li>`;$('#pv').innerHTML='';$('#to').textContent='';return}
-  B=X.build(H,R,M,opt);const n=B.O.reduce((s,o)=>s+o.l.length,0);$('#a').textContent=nf(B.rows);$('#b').textContent=nf(B.O.length);$('#to').innerHTML=B.has.price&&B.has.qty?`${T.total} <b>${nf(B.tot,2)}</b>`:'';
+  B=X.build(H,R,M,opt);const n=B.O.reduce((s,o)=>s+o.l.length,0);$('#a').textContent=nf(B.rows);$('#b').textContent=nf(B.O.length);{const q=$('.cta');if(q)q.dataset.say=/^zh/.test(document.documentElement.lang)?`我要搬進 Odoo：${nf(B.rows)} 列、${nf(B.O.length)} 張訂單。舊系統是：`:`Moving to Odoo: ${nf(B.rows)} rows, ${nf(B.O.length)} orders. My old system is: `}$('#to').innerHTML=B.has.price&&B.has.qty?`${T.total} <b>${nf(B.tot,2)}</b>`:'';
   const li=X.notes(B,T,MAX,n);
   /* a few at a time when they do not fit */
   const many=li.length>MS();if(!many)pg=0;const st=many?MS()-1:li.length,pn=Math.ceil(li.length/st);pg%=pn;const show=li.slice(pg*st,pg*st+st);if(many)show.push(['l',T.more(pg+1,pn),'more',T.next]);
