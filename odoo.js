@@ -74,10 +74,12 @@ build(H,R,M,o={}){const n0=R.length,mf=X.F.filter(f=>M[f]>=0),ce=(r,f)=>M[f]>=0?
   const ids=new Map;for(const O of all){let s=X.slug(O.k),n=1,t=s;while(ids.has(t))t=s+'_'+ ++n;ids.set(t,1);O.id=t}
   /* Odoo keeps 2 decimals unless told otherwise, and says nothing: 0.0125 becomes 0.01 (seen in a real Odoo 18 and 19, 2026-12-28) */
   W.dp=[['price','u'],['qty','q'],['disc','x']].map(([f,k])=>{let d=2,v=0;for(const O of all)for(const l of O.l){const y=l[k];if(typeof y!=='number')continue;const m=(y.toFixed(6).replace(/0+$/,'').split('.')[1]||'').length;if(m>d){d=m;v=y}}return{f,d,v:+v.toFixed(6),r:Math.sign(v)*Math.round(Math.abs(v)*100+1e-7)/100}}).filter(z=>z.d>2);
+  /* one order without a date or a customer, and Odoo takes none of the file (seen in a real Odoo) */
+  W.nod=C.date?all.filter(O=>!O.d).map(O=>O.k):[];W.noc=C.customer?all.filter(O=>!O.c).map(O=>O.k):[];
   const used=new Set(X.F.map(f=>M[f]).filter(i=>i>=0));return{O:all,W,tot:X.r2(tot),ch,frac,nz:nz.length,DO,df,one:!!o.one,can:!!o.can,dup:!!o.dup,rows:n0,left:H.filter((h,i)=>!used.has(i)&&String(h).trim()&&R.some(r=>String(r[i]??'').trim())),has:C}},
 /* what to tell the person, most serious first: [kind, words, switch, button] */
 notes(B,T,MAX,n){const W=B.W,li=[];
-  const w=(c,t,k,b)=>{if(c)li.push(['w',t(c),k,b])};w(W.sci.length&&W.sci,T.sci);w(W.err,T.err);w(W.nohead,T.wh);w(W.same.length&&W.same,T.sm);w(W.cust.length&&W.cust,T.wc);w(W.dates.length&&W.dates,T.wd);w(W.dp.length&&W.dp,T.dp);w(W.nop,T.nop);if(W.can.length)li.push([B.can?'t':'w',(B.can?T.cout:T.can)(W.can),'can',B.can?T.cput:T.cbtn]);
+  const w=(c,t,k,b)=>{if(c)li.push(['w',t(c),k,b])};w(W.sci.length&&W.sci,T.sci);w(W.err,T.err);w(W.nod.length&&W.nod,T.nod);w(W.noc.length&&W.noc,T.noc);w(W.nohead,T.wh);w(W.same.length&&W.same,T.sm);w(W.cust.length&&W.cust,T.wc);w(W.dates.length&&W.dates,T.wd);w(W.dp.length&&W.dp,T.dp);w(W.nop,T.nop);if(W.can.length)li.push([B.can?'t':'w',(B.can?T.cout:T.can)(W.can),'can',B.can?T.cput:T.cbtn]);
   if(W.ways.length)li.push([B.one?'t':'w',(B.one?T.wone:T.ways)(W.ways),'one',B.one?T.keep:T.wbtn]);w(W.date,T.wdt);if(B.DO.mix)li.push(['w',T.mix]);w(W.num,T.wn);if(W.dup)li.push(['t',(B.dup?T.dkeep:T.dup)(W.dup),'dup',B.dup?T.donce:T.dbtn]);
   if(B.DO.un)li.push(['t',B.df?T.dmy:T.mdy,'df',B.df?T.tom:T.tod]);if(B.nz)li.push(B.frac?['t',T.fr(B.ch),'frac',T.keep]:['t',T.pc,'frac',T.mul]);
   if(W.tot||W.head)li.push(['l',T.sk(W.tot,W.head)]);if(W.join)li.push(['l',T.join(W.join)]);if(W.neg)li.push(['l',T.neg(W.neg)]);if(B.left.length)li.push(['l',T.left(B.left)]);if(W.blank)li.push(['l',T.bl(W.blank)]);if(n>MAX)li.push(['l',T.big(X.parts(X.out(B).rows,MAX).length)]);if(li.length<3)li.push(['l',T.first]);
