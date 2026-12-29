@@ -42,7 +42,7 @@ Purchase orders and old invoices have the same shape as open sales orders. Keep 
 
 ## Want it done for you?
 
-I move old lists and open orders into Odoo and check every value against your files. Send 20 rows of each file, with names changed if you like, and I will tell you what I can read and what I would have to ask. That first look is free. Leave a message on [this page](https://binchang2026.github.io/open-old-files/odoo-import.html) and mention BusinessVision.
+I move old lists and open orders into Odoo and check every value against your files. Send 20 rows of each file, with names changed if you like, and I will tell you what I can read and what I would have to ask. That first look is free. **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and mention BusinessVision.
 
 To be plain about it: I have not seen a real BusinessVision export yet. The program I use was tested on made-up companies with files in this shape, and loaded into Odoo 19.
 

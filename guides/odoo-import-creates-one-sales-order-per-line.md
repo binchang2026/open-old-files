@@ -39,4 +39,4 @@ For a few orders you can clear the repeated cells by hand in Excel. Sort by orde
 
 Customers and products must be in Odoo before the orders. Press **Test** before **Import**.
 
-Moving customers, products and stock out of an old database too? Leave a message on the page above and say what the old system is.
+Moving customers, products and stock out of an old database too? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say what the old system is.
