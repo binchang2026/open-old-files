@@ -21,6 +21,7 @@ Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox]
 
 ## Guides
 
+- [How to open an .mdb or .accdb file without Microsoft Access](guides/open-mdb-accdb-without-microsoft-access.md): on a Mac, a Chromebook, Windows or Linux, and what to check before you delete the old file
 - [Sage BusinessVision ends on 31 December 2026: what to save before you move](guides/sage-businessvision-end-of-life-export-your-data.md)
 - [Odoo import: Found multiple matches for value "WA" in field "State"](guides/odoo-import-found-multiple-matches-state.md). Washington becomes Western Australia, Alberta becomes Albacete in Spain
 - [Odoo import creates one sales order per line](guides/odoo-import-creates-one-sales-order-per-line.md)
