@@ -19,6 +19,8 @@ const pop=$('.pop');function say(h,p,extra){pop.innerHTML=`<div role="dialog" ar
 pop.onclick=e=>{if(e.target===pop)pop.classList.remove('on')};
 const askMe=zh?`<a class="b y" href="mailto:b2blinktw@gmail.com?subject=${encodeURIComponent('舊檔打不開')}">${S.ask}</a>`:`<a class="b y" href="mailto:b2blinktw@gmail.com?subject=${encodeURIComponent('A file that does not open')}">${S.ask}</a>`;
 let accP;const acc=()=>accP||(accP=new Promise((ok,no)=>{if(window.MDB)return ok();const s=document.createElement('script');s.src='access.js?v=20445103';s.onload=ok;s.onerror=()=>{accP=null;no(Error('net'))};document.head.append(s)}));
+/* The help page says: open the page, switch off the internet, then drop the file. For Access files that is only true when their reader is here already, so it is fetched once the page is quiet. Not on a connection that saves data. */
+addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))acc().catch(()=>{})},1500));
 addEventListener('load',()=>setTimeout(()=>acc().catch(()=>{}),2500));
 /* open files: loose files, a whole folder, or a .zip */
 const wrap=(f,dir)=>({name:f.name,dir:dir||'',size:f.size,blob:f,ab:()=>f.arrayBuffer()}),ext=f=>(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase(),stem=f=>f.name.replace(/\.[^.]+$/,''),key=f=>(f.dir?f.dir+'/':'')+stem(f).toLowerCase(),last=k=>k.split('/').pop();
