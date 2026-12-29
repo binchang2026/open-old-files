@@ -19,6 +19,13 @@ Open old database files in the browser. Free, no sign-up, nothing is uploaded.
 
 Pages: [DBF](https://binchang2026.github.io/open-old-files/dbf.html) | [Paradox](https://binchang2026.github.io/open-old-files/paradox.html) | [Access](https://binchang2026.github.io/open-old-files/mdb.html) | [Garbled text](https://binchang2026.github.io/open-old-files/garbled.html) | [Odoo import fix](https://binchang2026.github.io/open-old-files/odoo-import.html): one order became many | [Help](https://binchang2026.github.io/open-old-files/help.html)
 
+## Guides
+
+- [Sage BusinessVision ends on 31 December 2026: what to save before you move](guides/sage-businessvision-end-of-life-export-your-data.md)
+- [Odoo import: Found multiple matches for value "WA" in field "State"](guides/odoo-import-found-multiple-matches-state.md). Washington becomes Western Australia, Alberta becomes Albacete in Spain
+- [Odoo import creates one sales order per line](guides/odoo-import-creates-one-sales-order-per-line.md)
+- [Odoo shows a unit price like 11.9795 and the total is off by cents](guides/odoo-unit-price-too-many-decimals.md)
+
 ## 中文：舊的 DBF、MDB、Paradox 檔怎麼打開
 
 不用裝軟體，也不用 Access。把檔案拖進網頁就看得到，檔案不上傳。
