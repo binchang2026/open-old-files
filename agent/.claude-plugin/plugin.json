@@ -1,7 +1,7 @@
 {
  "name": "old-files",
  "displayName": "Open old database files",
- "version": "1.0.8",
+ "version": "1.0.9",
  "description": "Read dBase, FoxPro, Clipper, Paradox and Access tables, convert to CSV, fix garbled text. Offline.",
  "author": {
   "name": "Bin Chang",

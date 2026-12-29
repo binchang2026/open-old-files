@@ -1,5 +1,7 @@
 # old-files: read DBF, Paradox and Access files from an AI agent (MCP server)
 
+**Just want to open one old file? You do not need this.** [Open it in the browser](https://binchang2026.github.io/open-old-files/), nothing is uploaded. It will not open, or you are moving it into Odoo? **[Leave me a message](https://binchang2026.github.io/open-old-files/?s=gh)**, asking is free.
+
 Open old database files from an AI agent. dBase, FoxPro, Clipper, Paradox and Access 97 to 2019, plus text files that show strange characters. One file, Node 18 or newer, nothing to install, no network. The files stay on the computer.
 
 | Tool | What it does |
