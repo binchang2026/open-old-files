@@ -21,7 +21,7 @@ mdb-tables -1 old.mdb | while read -r t; do
 done
 ```
 
-I ran this on Ubuntu with mdbtools 1.0.0 and an Access 97 sample database: 9 tables, 4,032 rows, the same count as in my page.
+I ran this on Ubuntu with mdbtools 1.0.0 and an Access 97 sample database: 9 tables, 4,032 rows, the same count as in my page. For an .accdb, put its name in place of `old.mdb`. mdbtools knows that format too, but I have not run this line on a real .accdb yet, so compare the row counts.
 
 Two parts of that line matter:
 
