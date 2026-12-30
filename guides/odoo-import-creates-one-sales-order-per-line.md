@@ -30,6 +30,13 @@ Order details stand on the first row only. The rows below carry just the lines.
 
 For a few orders you can clear the repeated cells by hand in Excel. Sort by order number first, or lines end up on the wrong order.
 
+## Orders from Shopify or WooCommerce
+
+- **Shopify.** The order export has one row per product. The order number is on every row, under `Name`. A discount on one line stands in its own column, `Lineitem discount`, and `Lineitem price` is still the full price.
+- **WooCommerce.** The free WebToffee export plugin puts each product in one cell, in columns `line_item_1`, `line_item_2` and so on: `name:Mirrors|product_id:204|sku:MIR|quantity:2|total:60.00`. Odoo has no field for that.
+
+The free page takes both files as they are. It takes the line discount off only when the subtotal of the order proves it, and tells you when it does not. Checked on files I made up in the shape of the real exports, not yet on a shop with thousands of orders.
+
 ## Four more things that go wrong without a warning
 
 - **Discounts.** Old files often write 25% as 0.25. Odoo reads that as 0.25%. In my test the orders came out $1,491.24 too high.
