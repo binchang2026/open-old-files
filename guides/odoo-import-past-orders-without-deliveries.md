@@ -75,7 +75,7 @@ What the lines do:
 - Cancelled and refunded orders count as sales if they are in the file. Filter them out in Shopify before you export. In the file, that status stands only on the first row of an order, so deleting rows in Excel leaves the rest of the order behind.
 - Shipping charges and coupons for a whole order are not carried over. The free page names what it did not use, and your totals differ by that amount.
 - Payments are not carried over.
-- Taxes come from the product in Odoo, not from the shop's file. Compare one order.
+- **Tax comes from the product in Odoo, not from the shop's file.** A new product gets your company's default sales tax, 15% in my test, so an order that had no tax in the shop can show some. The totals before tax are right.
 - **Create Invoice** still works on such an order if somebody presses it.
 - After step 4 the file cannot be loaded again. Odoo refuses changes to a locked order, and an unlocked one can start a delivery.
 - I have not tried it on Odoo Online, on Enterprise, or with a real shop's file.
