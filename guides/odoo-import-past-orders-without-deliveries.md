@@ -5,7 +5,7 @@ You move to Odoo and want last year's orders in it, for the sales reports. Two t
 - **The connector brings only the last 60 days.** That is Shopify's rule, not a fault in Odoo.
 - **You import the orders yourself, press Confirm, and Odoo plans to ship them all again.** Every order also gets today's date.
 
-This is the way around both. No paid app. I clicked through every step in Odoo 18 and Odoo 19, Community edition, with 24 made-up Shopify orders from January 2025 to September 2026.
+This is the way around both. No paid app. I clicked through every step in Odoo 18 and Odoo 19, Community edition, with 24 made-up Shopify orders from January 2025 to September 2026. Then I ran the same import with 5,000 made-up orders from three years.
 
 ## What happens to old orders
 
@@ -72,10 +72,18 @@ What the lines do:
 ## What this does not do
 
 - **Your books do not change.** These are orders, not invoices. Revenue of past years belongs in the opening balance.
-- Paid, refunded and shipped are not carried over. Take cancelled and refunded orders out of the file first, or they count as sales.
+- Cancelled and refunded orders count as sales if they are in the file. Filter them out in Shopify before you export. In the file, that status stands only on the first row of an order, so deleting rows in Excel leaves the rest of the order behind.
+- Shipping charges and coupons for a whole order are not carried over. The free page names what it did not use, and your totals differ by that amount.
+- Payments are not carried over.
 - Taxes come from the product in Odoo, not from the shop's file. Compare one order.
 - **Create Invoice** still works on such an order if somebody presses it.
 - After step 4 the file cannot be loaded again. Odoo refuses changes to a locked order, and an unlocked one can start a delivery.
-- I have not tried it on Odoo Online, on Enterprise, or with thousands of orders.
+- I have not tried it on Odoo Online, on Enterprise, or with a real shop's file.
+
+## With thousands of orders
+
+The page saves files of up to 2,000 rows and never cuts an order in two. My 5,000 orders made six files. All six went in within two minutes, run by a script. In the browser one full file, 1,010 orders, took about 45 seconds. The three lines took four seconds for all 5,000. In Odoo 18 and in Odoo 19 the total was the same as in the shop's file, no date had changed and there was no delivery.
+
+The list shows 80 orders at a time. In step 4, tick the box at the top, then press **Select all** next to "80 selected".
 
 Customers, products and stock to move as well? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say which shop or system you come from.
