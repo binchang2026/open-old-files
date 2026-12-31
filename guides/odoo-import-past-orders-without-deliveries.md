@@ -15,7 +15,7 @@ This is the way around both. No paid app. I clicked through every step in Odoo 1
 | Put a `state` column in the file | **stays a quotation** | right | none | right |
 | Import, then the three lines below | Sales Order | right | none | right |
 
-The second row surprised me, because other guides tell you to do it. Odoo's import screen does not offer the Status field for sales orders. It skips the column and the orders stay quotations. Invoice Status is skipped too.
+The second row surprised me, because the first guide I found tells you to do it. Odoo's import screen does not offer the Status field for sales orders. It skips the column and the orders stay quotations. Invoice Status is skipped too.
 
 ## Step 1. Get all the orders out of the shop
 
