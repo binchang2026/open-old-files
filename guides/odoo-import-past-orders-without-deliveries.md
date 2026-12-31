@@ -35,7 +35,7 @@ One order with three products has to stay one order. Every order and every line 
 
 1. Sales > Orders > Quotations > gear icon > **Import records**. Choose the file and press **Test**.
 2. Customers or products are missing? Under Customer and under Order Lines / Product, Odoo asks what to do "when a value cannot be matched". Choose **Create new values** in both and press Test again.
-3. Press **Import**. Look at a few orders now. As long as they are quotations, you can correct the file and import it again.
+3. Press **Import**. Look at a few orders now. The list shows the creation date, which is today. The order date is inside the order. As long as they are quotations, you can correct the file and import it again.
 4. Do **not** press Confirm.
 
 In an empty Odoo, "Create new values" made 6 customers and 5 products from the 24 orders. They have a name and little else: no address, a sales price of 1.00, the default tax, no stock tracking. Two buyers with the same name become one customer. If you want proper records, import your customer and product lists first, with the same names as in the orders.
