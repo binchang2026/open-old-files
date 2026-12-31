@@ -45,6 +45,6 @@ The free page takes both files as they are. It takes the line discount off only 
 - **Deliveries.** Confirm also plans a delivery for every order. For orders that were shipped long ago, [do this instead](odoo-import-past-orders-without-deliveries.md).
 - **Countries.** Odoo knows United States, not USA. In my test this stopped 45 of 120 companies.
 
-Customers and products must be in Odoo before the orders. Press **Test** before **Import**.
+Press **Test** before **Import**. If a customer or product is not in Odoo yet, choose **Create new values** next to it, or import those lists first.
 
 Moving customers, products and stock out of an old database too? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say what the old system is.
