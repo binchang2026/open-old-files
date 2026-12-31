@@ -37,11 +37,12 @@ For a few orders you can clear the repeated cells by hand in Excel. Sort by orde
 
 The free page takes both files as they are. It takes the line discount off only when the subtotal of the order proves it, and tells you when it does not. Checked on files I made up in the shape of the real exports, not yet on a shop with thousands of orders.
 
-## Four more things that go wrong without a warning
+## Five more things that go wrong without a warning
 
 - **Discounts.** Old files often write 25% as 0.25. Odoo reads that as 0.25%. In my test the orders came out $1,491.24 too high.
 - **Small prices.** In an Odoo 18 without the 2026 updates, 10,000 bolts at 0.0125 came in as 100.00, not 125.00. Import one order and look.
 - **Dates.** When you press Confirm, Odoo sets the order date to today. Load the same file once more and the old dates come back.
+- **Deliveries.** Confirm also plans a delivery for every order. For orders that were shipped long ago, [do this instead](odoo-import-past-orders-without-deliveries.md).
 - **Countries.** Odoo knows United States, not USA. In my test this stopped 45 of 120 companies.
 
 Customers and products must be in Odoo before the orders. Press **Test** before **Import**.

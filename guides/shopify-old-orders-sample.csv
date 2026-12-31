@@ -1,0 +1,49 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Fulfilled at,Accepts Marketing,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Shipping Method,Created at,Lineitem quantity,Lineitem name,Lineitem price,Lineitem compare at price,Lineitem sku,Lineitem requires shipping,Lineitem taxable,Lineitem fulfillment status,Billing Name,Billing Street,Cancelled at,Payment Method
+#1001,ann.lee@example.com,paid,2025-01-14 09:30:00 -0500,fulfilled,2025-01-16 09:30:00 -0500,no,USD,60.00,0.00,0.00,60.00,,0.00,,2025-01-14 09:30:00 -0500,3,Tee - M,20.00,,T-M,true,false,fulfilled,Ann Lee,,,Shopify Payments
+#1002,bo.kim@example.com,paid,2025-02-09 10:07:00 -0500,fulfilled,2025-02-11 10:07:00 -0500,no,USD,61.75,0.00,0.00,61.75,,0.00,,2025-02-09 10:07:00 -0500,3,Notebook,7.25,,NOTE,true,false,fulfilled,Bo Kim,,,Shopify Payments
+#1002,bo.kim@example.com,,,,,,,,,,,,,,2025-02-09 10:07:00 -0500,2,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1003,cy.roe@example.com,paid,2025-03-07 10:44:00 -0500,fulfilled,2025-03-09 10:44:00 -0500,no,USD,62.25,0.00,0.00,62.25,,0.00,,2025-03-07 10:44:00 -0500,1,Tote bag,15.00,,TOTE,true,false,fulfilled,Cy Roe,,,Shopify Payments
+#1003,cy.roe@example.com,,,,,,,,,,,,,,2025-03-07 10:44:00 -0500,1,Notebook,7.25,,NOTE,true,false,fulfilled,,,,
+#1003,cy.roe@example.com,,,,,,,,,,,,,,2025-03-07 10:44:00 -0500,2,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1004,di.fox@example.com,paid,2025-04-02 11:21:00 -0500,fulfilled,2025-04-04 11:21:00 -0500,no,USD,80.00,0.00,0.00,80.00,,0.00,,2025-04-02 11:21:00 -0500,4,Tee - S,20.00,,T-S,true,false,fulfilled,Di Fox,,,Shopify Payments
+#1005,ed.ray@example.com,paid,2025-04-28 11:58:00 -0500,fulfilled,2025-04-30 11:58:00 -0500,no,USD,92.50,0.00,0.00,92.50,,0.00,,2025-04-28 11:58:00 -0500,1,Mug,12.50,,MUG,true,false,fulfilled,Ed Ray,,,Shopify Payments
+#1005,ed.ray@example.com,,,,,,,,,,,,,,2025-04-28 11:58:00 -0500,4,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1006,flo.day@example.com,paid,2025-05-24 12:35:00 -0500,fulfilled,2025-05-26 12:35:00 -0500,no,USD,62.25,0.00,0.00,62.25,,0.00,,2025-05-24 12:35:00 -0500,2,Tee - S,20.00,,T-S,true,false,fulfilled,Flo Day,,,Shopify Payments
+#1006,flo.day@example.com,,,,,,,,,,,,,,2025-05-24 12:35:00 -0500,1,Notebook,7.25,,NOTE,true,false,fulfilled,,,,
+#1006,flo.day@example.com,,,,,,,,,,,,,,2025-05-24 12:35:00 -0500,1,Tote bag,15.00,,TOTE,true,false,fulfilled,,,,
+#1007,ann.lee@example.com,paid,2025-06-19 13:12:00 -0500,fulfilled,2025-06-21 13:12:00 -0500,no,USD,40.00,0.00,0.00,40.00,,0.00,,2025-06-19 13:12:00 -0500,2,Tee - M,20.00,,T-M,true,false,fulfilled,Ann Lee,,,Shopify Payments
+#1008,bo.kim@example.com,paid,2025-07-15 13:49:00 -0500,fulfilled,2025-07-17 13:49:00 -0500,no,USD,77.50,0.00,0.00,77.50,,0.00,,2025-07-15 13:49:00 -0500,3,Mug,12.50,,MUG,true,false,fulfilled,Bo Kim,,,Shopify Payments
+#1008,bo.kim@example.com,,,,,,,,,,,,,,2025-07-15 13:49:00 -0500,2,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1009,cy.roe@example.com,paid,2025-08-10 14:26:00 -0500,fulfilled,2025-08-12 14:26:00 -0500,no,USD,92.00,0.00,0.00,92.00,,0.00,,2025-08-10 14:26:00 -0500,2,Notebook,7.25,,NOTE,true,false,fulfilled,Cy Roe,,,Shopify Payments
+#1009,cy.roe@example.com,,,,,,,,,,,,,,2025-08-10 14:26:00 -0500,2,Tee - M,20.00,,T-M,true,false,fulfilled,,,,
+#1009,cy.roe@example.com,,,,,,,,,,,,,,2025-08-10 14:26:00 -0500,3,Mug,12.50,,MUG,true,false,fulfilled,,,,
+#1010,di.fox@example.com,paid,2025-09-05 15:03:00 -0500,fulfilled,2025-09-07 15:03:00 -0500,no,USD,40.00,0.00,0.00,40.00,,0.00,,2025-09-05 15:03:00 -0500,2,Tee - S,20.00,,T-S,true,false,fulfilled,Di Fox,,,Shopify Payments
+#1011,ed.ray@example.com,paid,2025-10-01 15:40:00 -0500,fulfilled,2025-10-03 15:40:00 -0500,no,USD,71.75,0.00,0.00,71.75,,0.00,,2025-10-01 15:40:00 -0500,3,Notebook,7.25,,NOTE,true,false,fulfilled,Ed Ray,,,Shopify Payments
+#1011,ed.ray@example.com,,,,,,,,,,,,,,2025-10-01 15:40:00 -0500,4,Mug,12.50,,MUG,true,false,fulfilled,,,,
+#1012,flo.day@example.com,paid,2025-10-27 16:17:00 -0500,fulfilled,2025-10-29 16:17:00 -0500,no,USD,47.50,0.00,0.00,47.50,,0.00,,2025-10-27 16:17:00 -0500,1,Tee - M,20.00,,T-M,true,false,fulfilled,Flo Day,,,Shopify Payments
+#1012,flo.day@example.com,,,,,,,,,,,,,,2025-10-27 16:17:00 -0500,1,Tote bag,15.00,,TOTE,true,false,fulfilled,,,,
+#1012,flo.day@example.com,,,,,,,,,,,,,,2025-10-27 16:17:00 -0500,1,Mug,12.50,,MUG,true,false,fulfilled,,,,
+#1013,ann.lee@example.com,paid,2025-11-22 16:54:00 -0500,fulfilled,2025-11-24 16:54:00 -0500,no,USD,7.25,0.00,0.00,7.25,,0.00,,2025-11-22 16:54:00 -0500,1,Notebook,7.25,,NOTE,true,false,fulfilled,Ann Lee,,,Shopify Payments
+#1014,bo.kim@example.com,paid,2025-12-18 17:31:00 -0500,fulfilled,2025-12-20 17:31:00 -0500,no,USD,110.00,0.00,0.00,110.00,,0.00,,2025-12-18 17:31:00 -0500,4,Mug,12.50,,MUG,true,false,fulfilled,Bo Kim,,,Shopify Payments
+#1014,bo.kim@example.com,,,,,,,,,,,,,,2025-12-18 17:31:00 -0500,3,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1015,cy.roe@example.com,paid,2026-01-13 18:08:00 -0500,fulfilled,2026-01-15 18:08:00 -0500,no,USD,119.00,0.00,0.00,119.00,,0.00,,2026-01-13 18:08:00 -0500,4,Notebook,7.25,,NOTE,true,false,fulfilled,Cy Roe,,,Shopify Payments
+#1015,cy.roe@example.com,,,,,,,,,,,,,,2026-01-13 18:08:00 -0500,2,Tote bag,15.00,,TOTE,true,false,fulfilled,,,,
+#1015,cy.roe@example.com,,,,,,,,,,,,,,2026-01-13 18:08:00 -0500,3,Tee - M,20.00,,T-M,true,false,fulfilled,,,,
+#1016,di.fox@example.com,paid,2026-02-08 18:45:00 -0500,fulfilled,2026-02-10 18:45:00 -0500,no,USD,80.00,0.00,0.00,80.00,,0.00,,2026-02-08 18:45:00 -0500,4,Tee - M,20.00,,T-M,true,false,fulfilled,Di Fox,,,Shopify Payments
+#1017,ed.ray@example.com,paid,2026-03-06 19:22:00 -0500,fulfilled,2026-03-08 19:22:00 -0500,no,USD,72.50,0.00,0.00,72.50,,0.00,,2026-03-06 19:22:00 -0500,1,Mug,12.50,,MUG,true,false,fulfilled,Ed Ray,,,Shopify Payments
+#1017,ed.ray@example.com,,,,,,,,,,,,,,2026-03-06 19:22:00 -0500,4,Tote bag,15.00,,TOTE,true,false,fulfilled,,,,
+#1018,flo.day@example.com,paid,2026-04-01 19:59:00 -0500,fulfilled,2026-04-03 19:59:00 -0500,no,USD,132.50,0.00,0.00,132.50,,0.00,,2026-04-01 19:59:00 -0500,2,Tee - M,20.00,,T-M,true,false,fulfilled,Flo Day,,,Shopify Payments
+#1018,flo.day@example.com,,,,,,,,,,,,,,2026-04-01 19:59:00 -0500,4,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1018,flo.day@example.com,,,,,,,,,,,,,,2026-04-01 19:59:00 -0500,1,Mug,12.50,,MUG,true,false,fulfilled,,,,
+#1019,ann.lee@example.com,paid,2026-04-27 20:36:00 -0500,fulfilled,2026-04-29 20:36:00 -0500,no,USD,29.00,0.00,0.00,29.00,,0.00,,2026-04-27 20:36:00 -0500,4,Notebook,7.25,,NOTE,true,false,fulfilled,Ann Lee,,,Shopify Payments
+#1020,bo.kim@example.com,paid,2026-05-23 21:13:00 -0500,fulfilled,2026-05-25 21:13:00 -0500,no,USD,72.50,0.00,0.00,72.50,,0.00,,2026-05-23 21:13:00 -0500,1,Mug,12.50,,MUG,true,false,fulfilled,Bo Kim,,,Shopify Payments
+#1020,bo.kim@example.com,,,,,,,,,,,,,,2026-05-23 21:13:00 -0500,4,Tote bag,15.00,,TOTE,true,false,fulfilled,,,,
+#1021,cy.roe@example.com,paid,2026-06-18 21:50:00 -0500,fulfilled,2026-06-20 21:50:00 -0500,no,USD,72.25,0.00,0.00,72.25,,0.00,,2026-06-18 21:50:00 -0500,2,Mug,12.50,,MUG,true,false,fulfilled,Cy Roe,,,Shopify Payments
+#1021,cy.roe@example.com,,,,,,,,,,,,,,2026-06-18 21:50:00 -0500,1,Notebook,7.25,,NOTE,true,false,fulfilled,,,,
+#1021,cy.roe@example.com,,,,,,,,,,,,,,2026-06-18 21:50:00 -0500,2,Tee - M,20.00,,T-M,true,false,fulfilled,,,,
+#1022,di.fox@example.com,paid,2026-07-14 22:27:00 -0500,fulfilled,2026-07-16 22:27:00 -0500,no,USD,80.00,0.00,0.00,80.00,,0.00,,2026-07-14 22:27:00 -0500,4,Tee - M,20.00,,T-M,true,false,fulfilled,Di Fox,,,Shopify Payments
+#1023,ed.ray@example.com,paid,2026-08-09 23:04:00 -0500,fulfilled,2026-08-11 23:04:00 -0500,no,USD,50.00,0.00,0.00,50.00,,0.00,,2026-08-09 23:04:00 -0500,2,Tote bag,15.00,,TOTE,true,false,fulfilled,Ed Ray,,,Shopify Payments
+#1023,ed.ray@example.com,,,,,,,,,,,,,,2026-08-09 23:04:00 -0500,1,Tee - S,20.00,,T-S,true,false,fulfilled,,,,
+#1024,flo.day@example.com,paid,2026-09-04 23:41:00 -0500,fulfilled,2026-09-06 23:41:00 -0500,no,USD,71.75,0.00,0.00,71.75,,0.00,,2026-09-04 23:41:00 -0500,2,Tote bag,15.00,,TOTE,true,false,fulfilled,Flo Day,,,Shopify Payments
+#1024,flo.day@example.com,,,,,,,,,,,,,,2026-09-04 23:41:00 -0500,1,Tee - M,20.00,,T-M,true,false,fulfilled,,,,
+#1024,flo.day@example.com,,,,,,,,,,,,,,2026-09-04 23:41:00 -0500,3,Notebook,7.25,,NOTE,true,false,fulfilled,,,,

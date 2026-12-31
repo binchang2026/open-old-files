@@ -1,0 +1,81 @@
+# Import past orders into Odoo without creating deliveries (Shopify, WooCommerce, any CSV)
+
+You move to Odoo and want last year's orders in it, for the sales reports. Two things get in the way:
+
+- **The connector brings only the last 60 days.** That is Shopify's rule, not a fault in Odoo.
+- **You import the orders yourself, press Confirm, and Odoo plans to ship them all again.** Every order also gets today's date.
+
+This is the way around both. No paid app. I clicked through every step in Odoo 18 and Odoo 19, Community edition, with 24 made-up Shopify orders from January 2025 to September 2026.
+
+## What happens to old orders
+
+| What you do | Status | Order dates | Deliveries | Stock forecast |
+|---|---|---|---|---|
+| Import, then press **Confirm** | Sales Order | all changed to today | **one for every order** | goes down |
+| Put a `state` column in the file | **stays a quotation** | right | none | right |
+| Import, then the three lines below | Sales Order | right | none | right |
+
+The second row surprised me, because other guides tell you to do it. Odoo's import screen does not offer the Status field for sales orders. It skips the column and the orders stay quotations. Invoice Status is skipped too.
+
+## Step 1. Get all the orders out of the shop
+
+**Shopify.** Orders > **Export** > **Orders by date**, plain CSV. Shopify sends the file by email. [Its help page](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders) gives no limit on how old the orders can be.
+
+The 60 days are a rule for apps. An app sees only [orders created within the last 60 days](https://shopify.dev/docs/api/usage/access-scopes) unless it also has the permission `read_all_orders`. If your connector uses an app that you created in your own Shopify organization, you can add that permission yourself, and Shopify does not have to approve it. The app of another company needs Shopify's approval. If your connector can do it, use the connector. The file is for when it cannot.
+
+**WooCommerce.** Export the orders with the free WebToffee plugin. The page below reads that file.
+
+## Step 2. Put the file in the shape Odoo reads
+
+One order with three products has to stay one order. Every order and every line needs its own ID. Without line IDs, a second import adds every line again: my test orders went from $215 to $430.
+
+**[Drop the export in this free page](https://binchang2026.github.io/open-old-files/odoo-import.html)** and save the file for Odoo. It is not uploaded. The day of each order is kept; the time becomes 12:00. To try it first, take [the 24 made-up orders](shopify-old-orders-sample.csv).
+
+## Step 3. Import them as quotations
+
+1. Customers and products must be in Odoo first, with the same names.
+2. Sales > Orders > Quotations > gear icon > **Import records**. Choose the file, press **Test**, then **Import**.
+3. Look at a few orders now. As long as they are quotations, you can correct the file and import it again.
+4. Do **not** press Confirm.
+
+## Step 4. Turn them into past sales
+
+1. Switch on developer mode. Go to Settings > Technical > Actions > **Server Actions** > New.
+2. Name: `Mark as past sales`. Model: `Sales Order`. Type: **Execute Code**.
+3. Paste this and save:
+
+```python
+orders = records.filtered(lambda o: o.state == 'draft')
+orders.write({'state': 'sale', 'locked': True})
+orders.order_line.write({'invoice_status': 'invoiced'})
+```
+
+4. Press **Create Contextual Action**.
+5. Go back to the quotations. Select **only the imported ones**, then Actions > **Mark as past sales**.
+
+![Odoo 19: the server action, and the imported orders with their old dates, marked Fully Invoiced](odoo-past-orders-server-action.png)
+
+Try it on a copy of your database, or on one order, before you run it on all of them. Delete the action when you are done, so that nobody runs it on a real quotation.
+
+What the lines do:
+
+- **`state`** makes them sales orders without the Confirm button, so there is no delivery and the date stays.
+- **`locked`** keeps them that way. I left one order unlocked and changed a quantity from 10 to 11. Odoo planned a delivery for all 11.
+- **`invoice_status`** keeps them out of the To Invoice list. No invoice is made.
+
+## Check it
+
+- Inventory > Operations > Deliveries: nothing new.
+- Sales > Reporting > Sales: the orders stand in the year they were made. Mine: 2025 $904.75, 2026 $779.50, together the $1,684.25 of the Shopify file.
+- Sales > To Invoice: none of them.
+
+## What this does not do
+
+- **Your books do not change.** These are orders, not invoices. Revenue of past years belongs in the opening balance.
+- Paid, refunded and shipped are not carried over. Take cancelled and refunded orders out of the file first, or they count as sales.
+- Taxes come from the product in Odoo, not from the shop's file. Compare one order.
+- **Create Invoice** still works on such an order if somebody presses it.
+- After step 4 the file cannot be loaded again. Odoo refuses changes to a locked order, and an unlocked one can start a delivery.
+- I have not tried it on Odoo Online, on Enterprise, or with thousands of orders.
+
+Customers, products and stock to move as well? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say which shop or system you come from.
