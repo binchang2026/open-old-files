@@ -74,7 +74,8 @@ What the lines do:
 ## What this does not do
 
 - **Your books do not change.** These are orders, not invoices. Revenue of past years belongs in the opening balance.
-- Cancelled and refunded orders count as sales if they are in the file. Filter them out in Shopify before you export. In the file, that status stands only on the first row of an order, so deleting rows in Excel leaves the rest of the order behind.
+- Cancelled and refunded orders count as sales if they are in the file. The free page finds them in a Shopify or WooCommerce file. Press **Leave out** before you save. Do not delete the rows in Excel: a Shopify file has the status only on the first row of an order, and the rest of the order stays behind.
+- An order with a part of the money given back goes in with its full amount.
 - Shipping charges and coupons for a whole order are not carried over. The free page names what it did not use, and your totals differ by that amount.
 - Payments are not carried over.
 - **Tax comes from the product in Odoo, not from the shop's file.** A new product gets your company's default sales tax, 15% in my test, so an order that had no tax in the shop can show some. The totals before tax are right.
