@@ -28,6 +28,14 @@ Two parts of that line matter:
 - **`-T` writes the year with four digits.** Without it, a birth date came out as `12/08/48`. Excel reads that as 1948, Python as 2048.
 - **`-b strip` leaves pictures out.** Without it, photos land in the CSV as unreadable signs.
 
+## "Cannot open a database created with a previous version of your application"
+
+Newer Access says this when the file comes from Access 97 or earlier. People also quote it as "created with an older version of the application". Microsoft's own help article about it (2755119) is gone: on 1 January 2027 the link led to a page that says the content is retired.
+
+- **You only want the tables.** Drop the file on [my page](https://binchang2026.github.io/open-old-files/mdb.html), or use the mdbtools line above. Both read the Access 97 sample I tested, all 4,032 rows.
+- **You need the forms and reports too.** Then an older Access has to convert the file first. An answer on [Microsoft's forum](https://learn.microsoft.com/en-us/answers/questions/5028978/error-cannot-open-a-database-created-with-a-previo) gives the steps for Access 2003: Tools > Database Utilities > Convert Database > to Access 2002-2003 file format. Then open the new file in your Access and save it as .accdb. I have not tried this myself.
+- **The file is older than Access 97.** An Access expert on [another Microsoft forum](https://techcommunity.microsoft.com/discussions/access/cannot-open-a-database-created-with-an-older-version-of-the-application/3754499) says files from Access 95, 2.0 and 1.0 need an earlier Access than 2007. My page starts at Access 97, so it will not read those either.
+
 ## Before you delete the old file
 
 1. **Count the rows** of every table and compare them with what you exported.
@@ -45,4 +53,4 @@ Two parts of that line matter:
 
 Many files, damage, or a new system waiting? I convert them and count every record, from $40. The first look at your files costs nothing. **[Leave me a message](https://binchang2026.github.io/open-old-files/?s=gh)** and say which program made them.
 
-Bin Chang. Written and tested with an AI tool, on 29 December 2026.
+Bin Chang. Written and tested with an AI tool, on 29 December 2026. The part about the "previous version" message was added on 1 January 2027.
