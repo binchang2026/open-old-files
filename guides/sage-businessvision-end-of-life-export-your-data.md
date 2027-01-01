@@ -1,8 +1,8 @@
-# Sage BusinessVision ends on 31 December 2026. What to save before you move
+# Sage BusinessVision ended on 31 December 2026. What to save before you move
 
-Sage retires every edition of BusinessVision on 31 December 2026. The program does not switch off. Sage says it keeps running on supported versions of Windows and that you keep access to your data. What stops is updates, payroll calculations and support. ([Sage FAQ](https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=260126210415817))
+Sage retired every edition of BusinessVision on 31 December 2026. The program does not switch off. Sage says it keeps running on supported versions of Windows and that you keep access to your data. What stopped is updates, payroll calculations and support. ([Sage FAQ](https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=260126210415817))
 
-So the first deadline is payroll: from the first pay run of 2027, tax changes will not be in the program. The rest can be moved with care, a few weeks later.
+So payroll comes first: from the first pay run of 2027, tax changes are not in the program. The rest can be moved with care over the next weeks.
 
 I am not connected to Sage.
 
@@ -46,4 +46,4 @@ I move old lists and open orders into Odoo and check every value against your fi
 
 To be plain about it: I have not seen a real BusinessVision export yet. The program I use was tested on made-up companies with files in this shape, and loaded into Odoo 19.
 
-Bin Chang. Written on 29 December 2026 with the help of an AI tool.
+Bin Chang. Written on 29 December 2026, wording updated on 1 January 2027, with the help of an AI tool.
