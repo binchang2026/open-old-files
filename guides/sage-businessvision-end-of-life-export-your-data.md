@@ -15,6 +15,8 @@ I am not connected to Sage.
 5. **What customers owe you and what you owe**, as a report on the day you switch.
 6. **Stock count and value**, also on the day you switch.
 
+Export from inside the program while it still opens. Its own data files (.ism and .idx) are not something my page or my tools can read.
+
 Old invoices rarely need to move. Keep one computer with BusinessVision on it, or print the history to PDF.
 
 ## The order files have no column names
