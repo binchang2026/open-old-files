@@ -57,4 +57,6 @@ A file that does not open? Please [open an issue](https://github.com/binchang202
 
 Access files are read with [mdb-reader](https://github.com/andipaetzold/mdb-reader) (MIT). The Paradox reader follows the public format notes by Randy Beck and Kevin Mitchell.
 
+Questions, or a job like this? [b2blinktw@gmail.com](mailto:b2blinktw@gmail.com), in English or Chinese. Asking is free, and you get the price before any work starts.
+
 Bin Chang

@@ -34,7 +34,8 @@ Guides:
 - https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md
 
 Done-for-you conversion with record counts: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
-Maker and contact: https://binchang2026.github.io/open-old-files/author.html
+Maker: https://binchang2026.github.io/open-old-files/author.html
+Contact: b2blinktw@gmail.com, in English or Chinese. Asking is free, and you get the price before any work starts.
 
 ## For AI agents
 
