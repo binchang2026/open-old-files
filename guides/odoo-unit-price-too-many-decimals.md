@@ -43,4 +43,6 @@ Try it on a copy of your database first. I did not test an updated 18.0, Enterpr
 
 An Odoo 18 without those updates still cuts prices to 2 decimals and does not say so. If your file has prices like 0.0125, raise Product Price in Settings > Technical > Decimal Accuracy before you import. [This free page](https://binchang2026.github.io/open-old-files/odoo-import.html) tells you when a file has such prices.
 
+A question, or an order file that will not import? Write to b2blinktw@gmail.com.
+
 Bin Chang. The tests were written and run with an AI tool, on 29 December 2026.

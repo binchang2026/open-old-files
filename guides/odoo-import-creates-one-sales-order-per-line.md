@@ -47,4 +47,4 @@ The free page takes both files as they are. It takes the line discount off only 
 
 Press **Test** before **Import**. If a customer or product is not in Odoo yet, choose **Create new values** next to it, or import those lists first.
 
-Moving customers, products and stock out of an old database too? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say what the old system is.
+Moving customers, products and stock out of an old database too? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** or write to b2blinktw@gmail.com, and say what the old system is.

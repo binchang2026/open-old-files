@@ -89,4 +89,4 @@ The page saves files of up to 2,000 rows and never cuts an order in two. My 5,00
 
 The list shows 80 orders at a time. In step 4, tick the box at the top, then press **Select all** next to "80 selected".
 
-Customers, products and stock to move as well? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** and say which shop or system you come from.
+Customers, products and stock to move as well? **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** or write to b2blinktw@gmail.com, and say which shop or system you come from.

@@ -69,6 +69,6 @@ To repair them, export those contacts with their External ID, write the state in
 
 Community edition, English, a new database with no extra states: the first 18.0 release and 19.0 with its code of February 2026. After pressing Import, 18.0 went back to the contact list without a word, and 19.0 kept the red message. A [change to how these warnings are shown](https://github.com/odoo/odoo/pull/295986) has been proposed at Odoo. I have not tested a version that has it. If someone added states by hand, your list can differ. Try your file in a test database first.
 
-Moving customers, products and open orders from an old system into Odoo? I do that and check every value against your files. **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)**.
+Moving customers, products and open orders from an old system into Odoo? I do that and check every value against your files. **[Leave me a message](https://binchang2026.github.io/open-old-files/odoo-import.html?s=gh)** or write to b2blinktw@gmail.com.
 
 Bin Chang. The tests were written and run with an AI tool, on 29 December 2026.

@@ -49,4 +49,4 @@ orders.order_line.write({'invoice_status': 'invoiced'})
 
 中文的 Odoo 19，我照這一頁的字從頭按過一次。別的版本中文可能差一兩個字。英文版有範例檔：[Import past orders into Odoo without creating deliveries](odoo-import-past-orders-without-deliveries.md)。
 
-客戶、產品、庫存也要一起搬？[寫信給我](https://binchang2026.github.io/open-old-files/zh-odoo-import.html?s=gh)，跟我說現在用哪一套系統。這是我用 AI 工具做的，有錯請告訴我，我會改。Bin Chang
+客戶、產品、庫存也要一起搬？[寫信給我](https://binchang2026.github.io/open-old-files/zh-odoo-import.html?s=gh)，或直接寄到 b2blinktw@gmail.com，跟我說現在用哪一套系統。這是我用 AI 工具做的，有錯請告訴我，我會改。Bin Chang

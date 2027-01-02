@@ -51,6 +51,6 @@ Newer Access says this when the file comes from Access 97 or earlier. People als
 
 ## Want it done for you?
 
-Many files, damage, or a new system waiting? I convert them and count every record, from $40. The first look at your files costs nothing. **[Leave me a message](https://binchang2026.github.io/open-old-files/?s=gh)** and say which program made them.
+Many files, damage, or a new system waiting? I convert them and count every record, from $40. The first look at your files costs nothing. **[Leave me a message](https://binchang2026.github.io/open-old-files/?s=gh)** or write to b2blinktw@gmail.com, and say which program made them.
 
 Bin Chang. Written and tested with an AI tool, on 29 December 2026. The part about the "previous version" message was added on 1 January 2027.
